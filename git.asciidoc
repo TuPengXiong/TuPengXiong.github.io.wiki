@@ -1,0 +1,46 @@
+ssh-keygen -t rsa -f ~/.ssh/id_rsa.github  -C "511980432@qq.com"
+
+# 将以下公钥的内容作为你的ssh key 配置到 github 上
+cat ~/.ssh/id_rsa.github.pub
+
+
+# 设置与github通讯时，使用刚刚生成的ssh key
+vi ~/.ssh/config
+
+```
+Host kingsilk
+Hostname git.kingsilk.xyz
+IdentityFile ~/.ssh/id_rsa
+User tpx
+
+Host github
+Hostname github.com
+IdentityFile ~/.ssh/id_rsa.github
+User tpx
+```
+
+# 在github上创建仓库
+TuPengXiong.github.io
+
+
+# clone 到本地
+
+git clone git@github.com:TuPengXiong/TuPengXiong.github.io.git
+cd TuPengXiong.github.io
+git config user.name "xxxx"
+git config user.email "511980432@qq.com"  # 很重要，否则，个人github主页显示不了活动记录
+
+echo Hello World > index.html
+git add index.html
+git commit -m "init github pages"
+git push
+
+
+
+--------------------------------------------
+
+# github pages
+https://pages.github.com/
+
+
+http://git.oschina.net/btpka3/btpka3/wikis/home
