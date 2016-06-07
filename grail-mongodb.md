@@ -7,55 +7,63 @@
 
 *如果我们需要使用mongodb，需要先把plugins的Hibernate的配置先去掉。当然也可以在domain的代码中指定。
 
-####2.然后在项目的 /grails/conf/BuildConfig.groovy文件中加入一下代码，引入插件：
+####2.然后在项目的 /grails/conf/DataSource.groovy文件中加入一下代码，配置mongodb相关信息：
 
 `environments {
+
     development {
+
         grails {
+
             mongo {
-                //replicaSet = ["s81:27017", "s82:27017", "s85:27017"]
+              
                 host = "localhost"
-                databaseName = "test"
-                username = "tpx"
-                password = "tpx"
-                options {
-                    autoConnectRetry = true
-                    connectTimeout = 10000
-                    slaveOk = true
-                }
+
+                databaseName = "dbname"
+
+                username = "username"
+
+                password = "password"
+                
             }
         }
     }
+
     test {
+
         grails {
+
             mongo {
-                //replicaSet = ["s81:27017", "s82:27017", "s85:27017"]
+               
                 host = "localhost"
-                databaseName = "test"
-                username = "tpx"
+
+                databaseName = "dbname"
+
+                username = "username"
+
                 password = "tpx"
-                options {
-                    autoConnectRetry = true
-                    connectTimeout = 10000
-                    slaveOk = true
-                }
+               
             }
         }
     }
+
     production {
+
         grails {
+
             mongo {
-                //replicaSet = ["s81:27017", "s82:27017", "s85:27017"]
-                host = "test-mongo1.kingsilk.net"
-                databaseName = "test"
-                username = "test"
-                password = "test"
-                options {
-                    autoConnectRetry = true
-                    connectTimeout = 10000
-                    slaveOk = true
-                }
+               
+                host = "localhost"
+
+                databaseName = "dbname"
+
+                username = "username"
+
+                password = "password"
+               
             }
         }
     }
 }`
+
+###之后就可以实验完成了.
