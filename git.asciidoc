@@ -50,6 +50,7 @@ https://pages.github.com/
 *  正向
 
 本地文件 add 工作区 commit 本地仓库 push 远程服务器仓库
+
 *  反向
 
 本地文件 checkout 工作区 reset 本地仓库 pull 远程服务器仓库
