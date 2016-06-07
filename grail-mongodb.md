@@ -1,3 +1,5 @@
+###Grails引入mongodb
+
 ####1.首先在项目的 /grails-app/conf/BuildConfig.groovy文件中加入以下代码，引入插件：
 `plugins {`
 
