@@ -26,7 +26,11 @@ environments {
                 username = "username"
 
                 password = "password"
-                
+
+                options {
+                  autoConnectRetry = true//自动重新连接
+                  connectTimeout = 1000 //连接超时时间
+                }
             }
         }
     }
