@@ -9,7 +9,7 @@
 
 ####2.然后在项目的 /grails-app/conf/DataSource.groovy文件中加入一下代码，配置mongodb相关信息：
 
-`environments {
+environments {
 
     development {
 
