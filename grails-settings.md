@@ -10,10 +10,10 @@
 * EXPORT PATH="$PATH:$GRAILS_HOME/bin"
 
 注意：关机后此环境变量会失效，如果需要永久配置，需要在 /etc/profile文件加入一下环境配置：
-`
-export GRAILS_HOME=/tpx/data/grails-2.4.5
-export PATH="$JAVA_HOME/bin:$GRAILS_HOME/bin:$PATH"
-`
+
+`export GRAILS_HOME=/tpx/data/grails-2.4.5`
+
+`export PATH="$JAVA_HOME/bin:$GRAILS_HOME/bin:$PATH" `
 
 ###检验Grails环境是否配置好
 * 运行命令 grails
