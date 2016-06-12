@@ -11,4 +11,5 @@
 * [git](git)
 * [java](java)
 * [markdown](markdown)
+* [Grail在Ubuntu上的配置](graisl-settings)
 * [Grails-mongodb的配置](grail-mongodb)
