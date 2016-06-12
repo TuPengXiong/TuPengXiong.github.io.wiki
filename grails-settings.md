@@ -9,7 +9,7 @@
 * EXPORT GRAILS_HOME="Grails解压的路径"
 * EXPORT PATH="$PATH:$GRAILS_HOME/bin"
 
-*** 注意：关机后此环境变量会失效
+注意：关机后此环境变量会失效
 
 ###检验Grails环境是否配置好
 * 运行命令 grails
