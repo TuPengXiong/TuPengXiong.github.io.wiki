@@ -17,7 +17,9 @@
 
 `export PATH="$JAVA_HOME/bin:$GRAILS_HOME/bin:$PATH" `
 
-`source /etc/profile.d/bash_completion.sh`  # 立即生效
+###使配置文件立即永久生效
+
+`source /etc/profile.d/bash_completion.sh`  
 
 ###检验Grails环境是否配置好
 * 运行命令 grails
