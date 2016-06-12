@@ -17,5 +17,7 @@
 
 `export PATH="$JAVA_HOME/bin:$GRAILS_HOME/bin:$PATH" `
 
+`source /etc/profile.d/bash_completion.sh`# 立即生效
+
 ###检验Grails环境是否配置好
 * 运行命令 grails
