@@ -1,6 +1,9 @@
 #Grails在Ubuntu环境的配置
 
 
-[Grais二进制压缩包下载地址](http://dist.springframework.org.s3.amazonaws.com/release/GRAILS/grails-2.4.5.zip)
+[Grais2.4.5二进制压缩包下载](http://dist.springframework.org.s3.amazonaws.com/release/GRAILS/grails-2.4.5.zip)
 
 * 下载完成后解压 tar zcvf grails-2.4.5.zip
+###设置Grails的环境变量
+* EXPORT GRAILS_HOME="Grails解压的路径"
+* EXPORT PATH="$PATH:$GRAILS_HOME/bin"
