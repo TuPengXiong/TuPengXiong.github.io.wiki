@@ -26,8 +26,11 @@ TuPengXiong.github.io
 # clone 到本地
 
 git clone git@github.com:TuPengXiong/TuPengXiong.github.io.git
+
 cd TuPengXiong.github.io
+
 git config user.name "xxxx"
+
 git config user.email "511980432@qq.com"  # 很重要，否则，个人github主页显示不了活动记录
 
 echo Hello World > index.html
