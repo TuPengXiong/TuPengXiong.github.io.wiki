@@ -9,7 +9,7 @@
    https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-amazon-3.2.8.tgz
     
 2. 解压文件
-```sh
-    tar  -zvxf "2222"
+    ```
+    tar  -zvxf mongodb-linux-x86_64-amazon-3.2.8.tgz
     ```
  
