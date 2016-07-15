@@ -21,9 +21,9 @@
   ``` ps -ef|grep mongod```
 
 
-#本地连接mongodb
-1. 本地安装mongo连接客户端
+#连接mongodb
+1. 安装mongo连接客户端
 
  ```sudo apt install mongodb-clients```
 
-
+2.  安装的mongdb默认没有密码 使用```mongo```即可连接
