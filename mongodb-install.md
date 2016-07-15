@@ -12,4 +12,5 @@
     ```
     tar  -zvxf mongodb-linux-x86_64-amazon-3.2.8.tgz
     ```
- 
+3. 在解压的 mongodb-linux-x86_64-amazon-3.2.8文件夹中的`bin`目录下
+   ```sudo ./mongod --dbpath=/usr/local/db --dblog=/usr/local/log/mongodb.log```
