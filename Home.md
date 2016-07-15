@@ -17,7 +17,7 @@
 
 * Mongodb
    * TODO [GORM API](gorm-mongodb) 
-   * TODO [安装](mongodb-install) 
+   * Ubuntu [安装](mongodb-install) 
    * TODO [备份与恢复](mongodb-backup-restore) 
    * TODO [集群](mongodb-cluster) 
 
