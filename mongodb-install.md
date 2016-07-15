@@ -23,6 +23,7 @@
 
 #本地连接mongodb
 1. 本地安装mongo连接客户端
+
  ```sudo apt install mongodb-clients```
 
 
