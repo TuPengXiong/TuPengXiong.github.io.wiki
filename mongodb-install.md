@@ -17,4 +17,12 @@
 
   *  --dbpath 数据库路径
   *  --logpath 数据库日志路径
+4.  查看mongodb进程是否存在
+  ``` ps -ef|grep mongod```
+
+
+#本地连接mongodb
+1. 本地安装mongo连接客户端
+ ```sudo apt install mongodb-clients```
+
 
