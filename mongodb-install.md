@@ -1,8 +1,8 @@
 
 
-# centos 7
+# Ubuntu
 
-1. xxx
+1. 官网下载[mongodb](https://www.mongodb.com/)
 
     ```sh
     echo 11111 "2222"
