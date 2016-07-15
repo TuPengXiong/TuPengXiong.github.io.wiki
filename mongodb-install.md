@@ -1,11 +1,14 @@
 
 
-# Ubuntu
+# Ubuntu 16.04
 
 1. 官网下载[mongodb](https://www.mongodb.com/)
 
+   在这里下的是：```https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-amazon-3.2.8.tgz```
+
+###解压文件
     ```sh
-    echo 11111 "2222"
+    tar  -zvxf "2222"
     ```
 
 2. xxx
