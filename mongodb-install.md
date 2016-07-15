@@ -26,4 +26,4 @@
 
  ```sudo apt install mongodb-clients```
 
-2.  安装的mongdb默认没有密码 使用```mongo```即可连接
+2.  安装的mongdb默认没有密码 使用命令```mongo```即可连接
