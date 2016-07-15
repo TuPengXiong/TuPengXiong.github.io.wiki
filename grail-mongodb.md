@@ -44,7 +44,7 @@ environments {
 
                 username = "username"
 
-                password = "tpx"
+                password = "password"
                
             }
         }
