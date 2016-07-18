@@ -30,7 +30,7 @@
 
 
 
-#参数信息
+#参数配置信息[http://blog.csdn.net/fdipzone/article/details/7442162](http://blog.csdn.net/fdipzone/article/details/7442162)
 
 基本配置
 
