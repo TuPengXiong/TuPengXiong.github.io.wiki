@@ -143,3 +143,35 @@
 --shardsvr	# 声明这是一个集群的分片,默认端口27018
 
 --noMoveParanoia	# 关闭偏执为moveChunk数据保存
+
+
+use admin
+db.createUser( {
+    user: "siteUserAdmin",
+    pwd: "<password>",
+    roles: [ { role: "userAdminAnyDatabase", db: "admin" } ]
+});
+db.createUser( {
+    user: "siteRootAdmin",
+    pwd: "<password>",
+    roles: [ { role: "root", db: "admin" } ]
+});
+
+db.auth("siteRootAdmin", "<password>");      // 认证
+db.getUsers();                               // 获取当前数据库中的用户
+
+// 对当前数据库中的用户 "siteRootAdmin"，授予不同数据库的不同权限
+db.grantRolesToUser(
+  "siteRootAdmin",
+  [
+    { role: "read",      db: "db1" },
+    { role: "readWrite", db: "db2" }
+  ]
+);
+
+use test;                     // 为 test 数据库创建用户
+db.createUser( {
+    user: "testUser",
+    pwd: "testUser",
+    roles: [ { role: "dbOwner", db: "test" } ]
+});
