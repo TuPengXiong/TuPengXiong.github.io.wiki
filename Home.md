@@ -20,5 +20,7 @@
    * Ubuntu [安装](mongodb-install) 
    * TODO [备份与恢复](mongodb-backup-restore) 
    * TODO [集群](mongodb-cluster) 
+* Jenkins
+   * Jenkins [安装](Jenkins-install)
 
 
