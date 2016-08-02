@@ -147,6 +147,7 @@
 #mongo权限配置
 
 use admin
+
 `db.createUser( {
 
     user: "siteUserAdmin",
@@ -154,13 +155,20 @@ use admin
     pwd: "<password>",
 
     roles: [ { role: "userAdminAnyDatabase", db: "admin" } ]
-});`
+});
+`
 
-`db.createUser( {
+`
+db.createUser( {
+
     user: "siteRootAdmin",
+
     pwd: "<password>",
+
     roles: [ { role: "root", db: "admin" } ]
-});`
+
+});
+`
 
 db.auth("siteRootAdmin", "<password>");      // 认证
 
@@ -181,11 +189,13 @@ db.getUsers();                               // 获取当前数据库中的用�
 
 use test;                     // 为 test 数据库创建用户
 
-`db.createUser( {
+`
+db.createUser( {
 
     user: "testUser",
 
     pwd: "testUser",
 
     roles: [ { role: "dbOwner", db: "test" } ]
-});`
+});
+`
