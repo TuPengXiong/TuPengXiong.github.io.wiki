@@ -144,9 +144,10 @@
 
 --noMoveParanoia	# 关闭偏执为moveChunk数据保存
 
+#mongo权限配置
 
 use admin
-db.createUser( {
+```db.createUser( {
     user: "siteUserAdmin",
     pwd: "<password>",
     roles: [ { role: "userAdminAnyDatabase", db: "admin" } ]
@@ -174,4 +175,4 @@ db.createUser( {
     user: "testUser",
     pwd: "testUser",
     roles: [ { role: "dbOwner", db: "test" } ]
-});
+});```
