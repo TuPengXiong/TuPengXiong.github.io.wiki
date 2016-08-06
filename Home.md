@@ -14,7 +14,6 @@
 * [Grails在Ubuntu上的配置](grails-settings)
 * [Grails-mongodb的配置](grail-mongodb)
 
-
 * Mongodb
    * TODO [GORM API](gorm-mongodb) 
    * Ubuntu [安装](mongodb-install) 
@@ -23,4 +22,5 @@
 * Jenkins
    * Jenkins [安装](Jenkins-install)
 
-
+* nodejs
+ * nodejs [安装]（nodejs-install）
