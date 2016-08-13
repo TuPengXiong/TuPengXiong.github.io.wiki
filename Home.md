@@ -24,3 +24,6 @@
 
 * nodejs
  * nodejs [安装](nodejs-install)
+
+* js
+   * js [常用](js)
