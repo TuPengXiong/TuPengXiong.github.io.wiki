@@ -9,8 +9,9 @@ mkdir -p /mongodb/data/slaver
 mkdir -p /mongodb/data/arbiter
 ```
 ###master配置文件
-```
+
 * master.conf  
+```
 dbpath=/mongodb/data/master  
 logpath=/mongodb/log/master.log  
 pidfilepath=/mongodb/master.pid  
