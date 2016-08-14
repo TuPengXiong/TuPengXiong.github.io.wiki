@@ -44,3 +44,13 @@ port=27017
 oplogSize=10000  
 fork=true  
 noprealloc=true  
+
+./monood -f master.conf  
+./mongod -f slaver.conf  
+./mongod -f arbiter.conf  
+
+./mongo 10.10.148.130:27017   #ip和port是某个节点的地址  
+>use admin  
+>cfg={ _id:"testrs", members:[ {_id:0,host:'10.10.148.130:27017',priority:2}, {_id:1,host:'10.10.148.131:27017',priority:1},   
+{_id:2,host:'10.10.148.132:27017',arbiterOnly:true}] };  
+>rs.initiate(cfg)             #使配置生效  
