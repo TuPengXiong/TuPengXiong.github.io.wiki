@@ -2,6 +2,11 @@
 
 ![结构图](https://docs.mongodb.com/manual/_images/replica-set-primary-with-secondary-and-arbiter.png)
 
+
+* master 主节点 --主要访问的数据库
+* slaver 备份节点 --备份master数据库
+* arbiter 仲裁节点 --记录 master数据库出现问题将slaver设为主节点
+
 ###创建数据库存储目录
 ```
 mkdir -p /mongodb/data/master   
