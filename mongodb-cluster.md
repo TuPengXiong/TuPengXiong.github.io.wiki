@@ -26,6 +26,7 @@ noprealloc=true
 ###slaver配置文件
 
 * slaver.conf  
+```
 dbpath=/mongodb/data/slaver  
 logpath=/mongodb/log/slaver.log  
 pidfilepath=/mongodb/slaver.pid  
@@ -37,7 +38,7 @@ port=27018
 oplogSize=10000  
 fork=true  
 noprealloc=true 
-
+```
 ###arbiter配置文件
 
 * arbiter.conf  
