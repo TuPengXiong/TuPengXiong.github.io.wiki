@@ -149,5 +149,27 @@ rs.status()
 ```
 
 ###结果
+
+在slaver数据中想查看数据是否一致，先执行
+如果通过shell访问mongo，要在slaver进行查询。会出现如下错误：
+```
+test:SECONDARY> db.fs.files.find()
+error: { "$err" : "not master and slaveOk=false", "code" : 13435 }
+```
+有两种方法实现从机的查询：
+第一种方法：
+```db.getMongo().setSlaveOk();```
+第二种方法：
+```rs.slaveOk();```
+但是这种方式有一个缺点就是，下次再通过mongo进入实例的时候，查询仍然会报错，为此可以通过下列方式
+```
+vi ~/.mongorc.js
+```
+增加一行 
+```
+rs.slaveOk();
+```
+这样的话以后每次通过mongo命令进入都可以查询了
+
 在master数据库的操作会在slaver的数据库中同步，达到了数据同步的效果
 * TODO  [ARBITER仲裁节点的测试-->master挂掉slaver是否成为主节点](test-ARBITER)
