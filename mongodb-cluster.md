@@ -145,3 +145,4 @@ rs.status()
 
 ###结果
 在master数据库的操作会在slaver的数据库中同步，达到了数据同步的效果
+* TODO(ARBITER仲裁节点的测试-->master挂掉slaver是否成为主节点)[test-ARBITER]
