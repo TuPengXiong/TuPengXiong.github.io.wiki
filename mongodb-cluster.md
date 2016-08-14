@@ -82,3 +82,63 @@ rs.initiate(config) #使配置生效
 ```
 rs.status()
 ```
+
+```
+{
+        "set" : "test",
+        "date" : ISODate("2016-08-14T02:16:19.321Z"),
+        "myState" : 1,
+        "term" : NumberLong(2),
+        "heartbeatIntervalMillis" : NumberLong(2000),
+        "members" : [
+                {
+                        "_id" : 0,
+                        "name" : "127.0.0.1:27017",
+                        "health" : 1,
+                        "state" : 1,
+                        "stateStr" : "PRIMARY",
+                        "uptime" : 29,
+                        "optime" : {
+                                "ts" : Timestamp(1471140966, 1),
+                                "t" : NumberLong(2)
+                        },
+                        "optimeDate" : ISODate("2016-08-14T02:16:06Z"),
+                        "electionTime" : Timestamp(1471140965, 1),
+                        "electionDate" : ISODate("2016-08-14T02:16:05Z"),
+                        "configVersion" : 1,
+                        "self" : true
+                },
+                {
+                        "_id" : 1,
+                        "name" : "127.0.0.1:27019",
+                        "health" : 1,
+                        "state" : 2,
+                        "stateStr" : "SECONDARY",
+                        "uptime" : 14,
+                        "optime" : {
+                                "ts" : Timestamp(1471140966, 1),
+                                "t" : NumberLong(2)
+                        },
+                        "optimeDate" : ISODate("2016-08-14T02:16:06Z"),
+                        "lastHeartbeat" : ISODate("2016-08-14T02:16:17.824Z"),
+                        "lastHeartbeatRecv" : ISODate("2016-08-14T02:16:18.648Z"),
+                        "pingMs" : NumberLong(0),
+                        "syncingTo" : "127.0.0.1:27017",
+                        "configVersion" : 1
+                },
+                {
+                        "_id" : 2,
+                        "name" : "127.0.0.1:27018",
+                        "health" : 1,
+                        "state" : 7,
+                        "stateStr" : "ARBITER",
+                        "uptime" : 15,
+                        "lastHeartbeat" : ISODate("2016-08-14T02:16:17.823Z"),
+                        "lastHeartbeatRecv" : ISODate("2016-08-14T02:16:17.486Z"),
+                        "pingMs" : NumberLong(0),
+                        "configVersion" : 1
+                }
+        ],
+        "ok" : 1
+}
+```
