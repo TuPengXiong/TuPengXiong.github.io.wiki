@@ -84,6 +84,7 @@ rs.initiate(config) #使配置生效
 { "ok" : 1 }
 ```
 ###查看状态
+
 ```
 rs.status()
 ```
@@ -152,15 +153,22 @@ rs.status()
 
 在slaver数据中想查看数据是否一致，先执行
 如果通过shell访问mongo，要在slaver进行查询。会出现如下错误：
+
 ```
 test:SECONDARY> db.fs.files.find()
 error: { "$err" : "not master and slaveOk=false", "code" : 13435 }
 ```
+
 有两种方法实现从机的查询：
 第一种方法：
-```db.getMongo().setSlaveOk();```
+```
+db.getMongo().setSlaveOk();
+```
 第二种方法：
-```rs.slaveOk();```
+```
+rs.slaveOk();
+```
+
 但是这种方式有一个缺点就是，下次再通过mongo进入实例的时候，查询仍然会报错，为此可以通过下列方式
 ```
 vi ~/.mongorc.js
