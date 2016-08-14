@@ -3,12 +3,13 @@
 ![结构图](https://docs.mongodb.com/manual/_images/replica-set-primary-with-secondary-and-arbiter.png)
 
 ###创建数据库存储目录
+```
 mkdir -p /mongodb/data/master   
 mkdir -p /mongodb/data/slaver   
 mkdir -p /mongodb/data/arbiter
-
+```
 ###master配置文件
-
+```
 * master.conf  
 dbpath=/mongodb/data/master  
 logpath=/mongodb/log/master.log  
@@ -21,7 +22,7 @@ port=27017
 oplogSize=10000  
 fork=true  
 noprealloc=true  
-
+```
 ###slaver配置文件
 
 * slaver.conf  
@@ -40,6 +41,7 @@ noprealloc=true
 ###arbiter配置文件
 
 * arbiter.conf  
+```
 dbpath=/mongodb/data/arbiter  
 logpath=/mongodb/log/arbiter.log  
 pidfilepath=/mongodb/arbiter.pid  
@@ -51,14 +53,17 @@ port=27019
 oplogSize=10000  
 fork=true  
 noprealloc=true  
-
+```
 ###启动mongodb
+```
 ./monood master.conf  
 ./mongod slaver.conf  
 ./mongod arbiter.conf  
-
+```
+```
 ./mongo 127.0.0.1:27017   #ip和port是某个节点的地址  
-
+```
+```
 use admin  
 config={ 
 _id:"test", 
@@ -70,6 +75,8 @@ members:[
 };  
 rs.initiate(config) #使配置生效  
 { "ok" : 1 }
+```
 ###查看状态
-
+```
 rs.status()
+```
