@@ -23,7 +23,7 @@ pidfilepath=/mongodb/master.pid
 directoryperdb=true  
 logappend=true  
 replSet=test
-bind_ip=127.0.0.1 
+bind_ip=172.16.109.130 
 port=27017  
 oplogSize=10000  
 fork=true  
@@ -39,8 +39,8 @@ pidfilepath=/mongodb/slaver.pid
 directoryperdb=true  
 logappend=true  
 replSet=test
-bind_ip=127.0.0.1  
-port=27018  
+bind_ip=172.16.109.129
+port=27017  
 oplogSize=10000  
 fork=true  
 noprealloc=true 
@@ -55,8 +55,8 @@ pidfilepath=/mongodb/arbiter.pid
 directoryperdb=true  
 logappend=true  
 replSet=test
-bind_ip=127.0.0.1  
-port=27019  
+bind_ip=172.16.109.128  
+port=27017  
 oplogSize=10000  
 fork=true  
 noprealloc=true  
@@ -68,16 +68,16 @@ noprealloc=true
 ./mongod arbiter.conf  
 ```
 ```
-./mongo 127.0.0.1:27017   #ip和port是某个节点的地址  
+./mongo 172.16.109.130:27017   #ip和port是某个节点的地址  
 ```
 ```
 use admin  
 config={ 
 _id:"test", 
 members:[ 
-    {_id:0,host:'127.0.0.1:27017',priority:2}, 
-    {_id:1,host:'127.0.0.1:27018',priority:1},   
-    {_id:2,host:'127.0.0.1:27019',arbiterOnly:true}
+    {_id:0,host:'172.16.109.130:27017',priority:2}, 
+    {_id:1,host:'172.16.109.129:27017',priority:1},   
+    {_id:2,host:'172.16.109.128:27017',arbiterOnly:true}
    ] 
 };  
 rs.initiate(config) #使配置生效  
@@ -99,7 +99,7 @@ rs.status()
         "members" : [
                 {
                         "_id" : 0,
-                        "name" : "127.0.0.1:27017",
+                        "name" : "172.16.109.130:27017",
                         "health" : 1,
                         "state" : 1,
                         "stateStr" : "PRIMARY",
@@ -116,7 +116,7 @@ rs.status()
                 },
                 {
                         "_id" : 1,
-                        "name" : "127.0.0.1:27019",
+                        "name" : "172.16.109.129:27017",
                         "health" : 1,
                         "state" : 2,
                         "stateStr" : "SECONDARY",
@@ -134,7 +134,7 @@ rs.status()
                 },
                 {
                         "_id" : 2,
-                        "name" : "127.0.0.1:27018",
+                        "name" : "172.16.109.128:27017",
                         "health" : 1,
                         "state" : 7,
                         "stateStr" : "ARBITER",
