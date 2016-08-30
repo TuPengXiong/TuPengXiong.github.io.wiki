@@ -27,3 +27,6 @@
 
 * js
    * js [常用](js)
+
+#常用工具
+* [ubuntu上使用微信](ubuntu-weixin)
