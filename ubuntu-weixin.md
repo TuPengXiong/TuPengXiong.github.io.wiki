@@ -57,8 +57,10 @@ Electronic WeChat v.s. Linux 官方微信客户端
 [Desktop Entry]
 Name=weixin
 Name[zh_CN]=微信
-Icon=/home/tpx/weixin/electronic-wechat/assets/icon.png //图标
-Exec=/home/tpx/weixin/electronic-wechat/dist/electronic-wechat-linux-x64/electronic-wechat //运行的脚本
+//图标
+Icon=/home/tpx/weixin/electronic-wechat/assets/icon.png 
+//运行的脚本
+Exec=/home/tpx/weixin/electronic-wechat/dist/electronic-wechat-linux-x64/electronic-wechat 
 StartupNotify=true
 Terminal=false
 Type=Application
