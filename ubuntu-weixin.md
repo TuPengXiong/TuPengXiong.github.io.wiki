@@ -47,5 +47,20 @@ Electronic WeChat v.s. Linux 官方微信客户端
 根据你的平台打包应用:
 
 ```npm run build:osx```
+
 ```npm run build:linux```
+
 ```npm run build:win```
+
+在桌面创建快捷图标
+```
+[Desktop Entry]
+Name=weixin
+Name[zh_CN]=微信
+Icon=/home/tpx/weixin/electronic-wechat/assets/icon.png //图标
+Exec=/home/tpx/weixin/electronic-wechat/dist/electronic-wechat-linux-x64/electronic-wechat //运行的脚本
+StartupNotify=true
+Terminal=false
+Type=Application
+Categories=Network;InstantMessaging;Wine-Programs-Accessories;
+```
