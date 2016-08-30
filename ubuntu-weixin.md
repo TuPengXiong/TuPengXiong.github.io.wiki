@@ -52,7 +52,7 @@ Electronic WeChat v.s. Linux 官方微信客户端
 
 ```npm run build:win```
 
-在桌面创建快捷图标
+# 在桌面创建快捷图标
 ```
 [Desktop Entry]
 Name=weixin
