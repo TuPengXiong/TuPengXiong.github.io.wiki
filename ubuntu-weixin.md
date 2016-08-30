@@ -35,11 +35,17 @@ Electronic WeChat v.s. Linux 官方微信客户端
 
 # 下载仓库
 ```git clone https://github.com/geeeeeeeeek/electronic-wechat.git```
+
 # 进入仓库
+
 ```cd electronic-wechat```
+
 # 安装依赖, 运行应用
+
 ```npm install && npm start```
+
 根据你的平台打包应用:
+
 ```npm run build:osx```
 ```npm run build:linux```
 ```npm run build:win```
