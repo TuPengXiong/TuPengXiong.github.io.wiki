@@ -12,5 +12,6 @@
 `db.copyDatabase("mydb", "temp", "127.0.0.1");`
 
 * 从指定目录恢复数据库
+
 ```mongorestore -d dev2_1 -u dev2_1 -p dev2_1 --dir /data0/temp/qhNew/```
 
