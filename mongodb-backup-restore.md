@@ -15,7 +15,7 @@
 
 ```
 mongorestore -d dev2_1 -u dev2_1 -p dev2_1 --dir /data0/temp/qhNew/
--d   数据库
+-d    数据库
 -u    用户名
 -p    密码
 --dir 当前的目录
