@@ -62,8 +62,9 @@ https://pages.github.com/
 ### git-merge
 
 当你发现merge错了的话，回退
-
+```
 git reset --hard commimt_RSA_id
+
 git push --f
-  
+```  
 http://git.oschina.net/btpka3/btpka3/wikis/home
