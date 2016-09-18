@@ -59,5 +59,11 @@ https://pages.github.com/
 本地文件 checkout 工作区 reset 本地仓库 pull 远程服务器仓库
 
 
-[git-merge](git-merge)
+### git-merge
+
+当你发现merge错了的话，回退
+
+git reset --hard commimt_RSA_id
+git push --f
+  
 http://git.oschina.net/btpka3/btpka3/wikis/home
