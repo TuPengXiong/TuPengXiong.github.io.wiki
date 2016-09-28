@@ -4,7 +4,7 @@
 ```
  cat /proc/version 
 ```
- ** 结果
+ * 结果
 ```
 Linux version 3.16.0-77-generic (buildd@lgw01-09)
  
