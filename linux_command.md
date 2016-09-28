@@ -13,6 +13,7 @@ Linux version 3.16.0-77-generic (buildd@lgw01-09)
  #99~14.04.1-Ubuntu SMP Tue Jun 28 19:17:10 UTC 2016
 ```
 [参考]（http://blog.chinaunix.net/uid-30592332-id-5748825.html）
+
 1、ubuntu默认运行级别为2（runlevel），所以在/etc/rc2.b中S开头的链接文件（连接到/etc/init.d）就是自启动项。不想开机自动启动可以把S开头的文件重命名或删除，重命名好一些，万一哪天又想自启动了呢..注意到所有rc.d中都有S99rc.local，意味着rc.local是99号启动，一般用来为用户自己编辑启动项。
 
 2、开机启动要读/etc/init文件夹中的配置文件，进入etc/init中发现有.conf，果断把start on那行注释掉就不会自启动了。
