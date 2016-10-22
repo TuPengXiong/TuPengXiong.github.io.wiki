@@ -22,6 +22,9 @@
 * Jenkins
    * Jenkins [安装](Jenkins-install)
 
+* ElasticSearch
+   * ElasticSearch [安装](ElasticSearch-install)
+   * ElasticSearch [JAVA-ElasticSearch](ElasticSearch-JAVA)
 * nodejs
  * nodejs [安装](nodejs-install)
 
