@@ -1,7 +1,7 @@
 # JAVA API ELASTICSEARCH
 
-* [Index] (INDEX)
-* [Get] (Get)
-* [Delete] (Delete)
-* [Update] (Update)
-* [MultiGet] (MultiGet)
+* [Index API] (INDEX)
+* [Get API] (Get)
+* [Delete API] (Delete)
+* [Update API] (Update)
+* [MultiGet API] (MultiGet)
