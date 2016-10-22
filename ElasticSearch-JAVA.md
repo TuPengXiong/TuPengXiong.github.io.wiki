@@ -4,3 +4,4 @@
 * [Get] (Get)
 * [Delete] (Delete)
 * [Update] (Update)
+* [MultiGet] (MultiGet)
