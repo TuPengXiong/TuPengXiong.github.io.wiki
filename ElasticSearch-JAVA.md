@@ -2,3 +2,4 @@
 
 * [Index] (INDEX)
 * [Get] (Get)
+* [Delete] (Delete)
