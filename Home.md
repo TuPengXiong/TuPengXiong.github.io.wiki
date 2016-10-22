@@ -24,7 +24,7 @@
 
 * ElasticSearch
    * ElasticSearch [安装](ElasticSearch-install)
-   * ElasticSearch [JAVA-ElasticSearch](ElasticSearch-JAVA)
+   * ElasticSearchAPI [JAVA-2.4.1](API-JAVA)
 * nodejs
  * nodejs [安装](nodejs-install)
 
