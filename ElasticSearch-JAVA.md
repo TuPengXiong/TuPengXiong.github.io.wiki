@@ -1,4 +1,4 @@
-# JAVA API ELASTICSEARCH
+# JAVA API
 
 * [Index API] (INDEX)
 * [Get API] (Get)
