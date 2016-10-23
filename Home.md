@@ -9,6 +9,7 @@
 # 个人总结
 
 * [git](git)
+* [maven](maven)
 * [java](java)
 * [markdown](markdown)
 * [Grails在Ubuntu上的配置](grails-settings)
