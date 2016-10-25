@@ -110,7 +110,11 @@ docker-engine:
 
  * 运行 sudo apt-get upgrade
 
-
+ * 安装 linux-image-extra-*内核软件包
+```
+sudo apt-get update
+sudo apt-get install linux-image-extra-$(uname -r) linux-image-extra-virtual
+```
 
 
 
