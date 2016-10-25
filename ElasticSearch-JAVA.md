@@ -5,3 +5,4 @@
 * [Delete API] (Delete)
 * [Update API] (Update)
 * [MultiGet API] (MultiGet)
+* [Search API] (Search)
