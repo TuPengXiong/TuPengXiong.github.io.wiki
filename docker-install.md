@@ -116,6 +116,16 @@ sudo apt-get update
 sudo apt-get install linux-image-extra-$(uname -r) linux-image-extra-virtual
 ```
 
+ * 安装 docker
+```
+sudo apt-get install docker-engine
+```
 
-
- 
+ * 启动docker守护进程。
+```
+ sudo service docker start
+``` 
+* 验证docker是否正确安装。
+``` 
+ sudo docker run hello-world
+```
