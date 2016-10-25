@@ -1,3 +1,4 @@
+# 生成公钥私钥
 ssh-keygen -t rsa -f ~/.ssh/id_rsa.github  -C "511980432@qq.com"
 
 # 将以下公钥的内容作为你的ssh key 配置到 github 上
