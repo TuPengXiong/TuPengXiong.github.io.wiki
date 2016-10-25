@@ -14,3 +14,8 @@ hub.c.163.com/library/rabbitmq   latest        0463354ada4d        9 weeks ago  
 hello-world                      latest        c54a2cc56cbb        3 months ago      1.848 kB
 
 ```
+
+* 进入docker 容器 bash命令进入
+``
+sudo docker run -t -i rabbitmq /bin/bash
+``
