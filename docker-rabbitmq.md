@@ -1,5 +1,6 @@
-# docker 下载images 
+# docker rabbitmq  
 
+* 下载rabbitmq
 ```
 sudo docker pull hub.c.163.com/library/rabbitmq:latest
 ```
