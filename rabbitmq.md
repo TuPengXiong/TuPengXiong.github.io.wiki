@@ -1,3 +1,3 @@
 # rabbitmq 
 
-[java-api](java-api-rabbitmq)
+[JAVA-API](java-api-rabbitmq)
