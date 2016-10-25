@@ -108,7 +108,7 @@ docker-engine:
 
 ```
 
- * 运行时apt-get upgrade
+ * 运行 sudo apt-get upgrade
 
 
 
