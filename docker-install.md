@@ -130,4 +130,4 @@ sudo apt-get install docker-engine
  sudo docker run hello-world
 ```
 
-[官方文档]（https://docs.docker.com/engine/installation/linux/ubuntulinux/）
+[官方文档](https://docs.docker.com/engine/installation/linux/ubuntulinux/)
