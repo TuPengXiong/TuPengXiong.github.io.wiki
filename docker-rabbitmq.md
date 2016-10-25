@@ -21,7 +21,7 @@ hello-world                      latest        c54a2cc56cbb        3 months ago 
 sudo docker run -i -t -d -p 5672:5672 hub.c.163.com/library/rabbitmq
 ``
 
-* java-rabbitmq 
+* java-rabbitmq-client 
 
 ```
 rabbitmq-java-client	git clone https://github.com/rabbitmq/rabbitmq-java-client.git
