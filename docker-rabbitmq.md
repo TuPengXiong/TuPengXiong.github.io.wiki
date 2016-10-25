@@ -20,3 +20,12 @@ hello-world                      latest        c54a2cc56cbb        3 months ago 
 ``
 sudo docker run -t -i rabbitmq /bin/bash
 ``
+
+
+
+```
+强制删除容器
+sudo docker rm -f container
+强制删除镜像
+sudo docker rmi -f image
+```
