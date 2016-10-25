@@ -15,7 +15,7 @@
 * Mongodb
    * TODO [GORM API](gorm-mongodb) 
    * Ubuntu [安装](mongodb-install) 
-   * TODO [备份与恢复](mongodb-backup-restore) 
+   * [备份与恢复](mongodb-backup-restore) 
    * [Replica Set集群](mongodb-cluster) 
 * Jenkins
    * Jenkins [安装](Jenkins-install)
