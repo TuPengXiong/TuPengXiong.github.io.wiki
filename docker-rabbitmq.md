@@ -21,7 +21,11 @@ hello-world                      latest        c54a2cc56cbb        3 months ago 
 sudo docker run -i -t -d -p 5672:5672 hub.c.163.com/library/rabbitmq
 ``
 
+* java-rabbitmq 
 
+```
+rabbitmq-java-client	git clone https://github.com/rabbitmq/rabbitmq-java-client.git
+```
 
 ```
 强制删除容器
