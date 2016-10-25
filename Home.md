@@ -1,9 +1,9 @@
 学习之路
 
 # 学习
-1. [Linux](linux)
-1. [docker](docker)
-1. [rabbitmq](rabbitmq)
+* [Linux](linux)
+* [docker](docker)
+* [rabbitmq](rabbitmq)
 
 * [git](git)
 * [maven](maven)
