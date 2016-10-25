@@ -16,6 +16,7 @@ hello-world                      latest        c54a2cc56cbb        3 months ago 
 ```
 
 * 进入docker 容器 bash命令进入
+
 ``
 sudo docker run -t -i rabbitmq /bin/bash
 ``
