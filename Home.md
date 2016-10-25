@@ -1,12 +1,9 @@
-这是一个个人总结的git仓库
+学习之路
 
-# TODO
+# 学习
 1. [Linux](linux)
 1. [docker](docker)
 1. [rabbitmq](rabbitmq)
-
-
-# 个人总结
 
 * [git](git)
 * [maven](maven)
