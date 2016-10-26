@@ -61,7 +61,9 @@ public class Client {
 		}
 		factory.setHost(host);
 		factory.setPort(port);
-		connection = factory.newConnection();
+		factory.setRequestedHeartbeat(60); //设置心跳测试 单位s
+		factory.setAutomaticRecoveryEnabled(true); //自动连接
+		connection = factory.newConnection(); //获取链接
 		return connection;
 	}
 
@@ -123,11 +125,11 @@ public class Client {
 	
 	
 	public static void main(String[] args) {
-		Client client = new Client("127.0.0.1", 5672, null,
+		Client client = new Client("tpxsoft.wicp.net", 5672, null,
 				null, null);
 		try {
 			Connection connection = client.getConnection();
-			Channel channel = connection.createChannel();
+			Channel channel = connection.createChannel(10086);
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -139,6 +141,7 @@ public class Client {
 		client.closeConnection();
 	}
 }
+
 
 ```
 
@@ -189,9 +192,20 @@ public class Publish {
 	 * @return
 	 * @throws IOException
 	 */
-	private BindOk createExchange() throws IOException {
+	private BindOk createExchange(String queueName) throws IOException {
 		channel.exchangeDeclare(exchangeName, "direct", true);
-		queueName = channel.queueDeclare().getQueue();
+		 /**
+	     * 声明一个消息队列 
+	     * @param queue 消息队列名字
+	     * @param durable 持久化
+	     * @param exclusive 排他队列
+	     * @param autoDelete 自动删除，如果该队列没有任何订阅的消费者的话，该队列会被自动删除。这种队列适用于临时队列。
+	     * @param arguments other properties (construction arguments) for the queue
+	     * @return a declaration-confirm method to indicate the queue was successfully declared
+	     * @throws java.io.IOException if an error is encountered
+	     */
+		this.queueName = channel.queueDeclare(queueName, false, false, false,null).getQueue();
+		//exchangeName 和 routingKey进行队列绑定
 		BindOk bindOk = channel.queueBind(queueName, exchangeName, routingKey);
 		return bindOk;
 	}
@@ -243,15 +257,14 @@ public class Publish {
 
 	public static void main(String[] args) {
 
-		Client client = new Client("127.0.0.1", 5672, null, null, null);
+		Client client = new Client("tpxsoft.wicp.net", 5672, null, null, null);
 		try {
 			Connection connection = client.getConnection();
 			Channel channel = connection.createChannel();
-			Publish publish = new Publish(channel, "exchangeName", "routingKey");
-			publish.createExchange();
-			publish.publish("hello word!");
-			for(int i=0;i<100;i++){
-				publish.publish("我是来自Publish的数据 "+i);
+			Publish publish = new Publish(channel, "exchange1", "routingKey1");
+			publish.createExchange("queueName1");
+			for(int i=0;i<1;i++){
+				publish.publish("我是来自Publish的数据 "+i +"消息队列=="+publish.queueName +"|exchangeName=="+publish.exchangeName);
 			}
 			//publish.receive();
 		} catch (IOException e) {
@@ -274,6 +287,7 @@ public class Publish {
 package tpx.rabbitmq;
 
 import java.io.IOException;
+import java.util.Map;
 import java.util.concurrent.TimeoutException;
 
 import com.rabbitmq.client.AMQP.Queue.BindOk;
@@ -306,11 +320,11 @@ public class Receive {
 	 * @return
 	 * @throws IOException
 	 */
-	private BindOk createExchange() throws IOException {
+	private void createExchange(String queueName) throws IOException {
 		channel.exchangeDeclare(exchangeName, "direct", true);
-		queueName = channel.queueDeclare().getQueue();
-		BindOk bindOk = channel.queueBind(queueName, exchangeName, routingKey);
-		return bindOk;
+		this.queueName = channel.queueDeclare(queueName, false, false, false,null).getQueue();
+		//BindOk bindOk = channel.queueBind(queueName, exchangeName, routingKey);
+		//return bindOk;
 	}
 
 	/**
@@ -318,7 +332,7 @@ public class Receive {
 	 * @throws IOException
 	 */
 	public void receive() throws IOException {
-		System.out.println("等待消息..");
+		System.out.println("等待消息:消息队列=="+queueName+"|exchangeName=="+exchangeName+"|route:"+routingKey);
 		boolean autoAck = false;
 		channel.basicConsume(queueName, autoAck, "myConsumerTag",
 				new DefaultConsumer(channel) {
@@ -328,7 +342,10 @@ public class Receive {
 						String routingKey = envelope.getRoutingKey();
 						String contentType = properties.getContentType();
 						long deliveryTag = envelope.getDeliveryTag();
-						System.out.println(this.getClass().getName()+"==确认收到的消息:"+new String(body));
+						System.out.println("确认收到的消息:"+new String(body));
+						/*System.out.println(this.getClass().getName()+"==routingKey:"+routingKey);
+						System.out.println(this.getClass().getName()+"==contentType:"+contentType);
+						System.out.println(this.getClass().getName()+"==deliveryTag:"+deliveryTag);*/
 						channel.basicAck(deliveryTag, false);//确认收到的消息
 					}
 				});
@@ -336,12 +353,12 @@ public class Receive {
 
 	public static void main(String[] args) {
 
-		Client client = new Client("127.0.0.1", 5672, null, null, null);
+		Client client = new Client("tpxsoft.wicp.net", 5672, null, null, null);
 		try {
 			Connection connection = client.getConnection();
 			Channel channel = connection.createChannel();
-			Receive Receive = new Receive(channel, "exchangeName", "routingKey");
-			Receive.createExchange();
+			Receive Receive = new Receive(channel, "exchange1", "routingKey1");
+			Receive.createExchange("queueName1");
 			Receive.receive();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
@@ -354,5 +371,6 @@ public class Receive {
 		// client.closeConnection();
 	}
 }
+
 
 ```
