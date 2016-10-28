@@ -7,4 +7,4 @@
 
 * [docker rabbitmq](docker rabbitmq)
 
-* [docker rabbitmq api](java-api-rabbitmq)
+* [JAVA rabbitmq api](java-api-rabbitmq)
