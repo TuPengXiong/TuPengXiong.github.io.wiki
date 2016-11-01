@@ -24,7 +24,7 @@ sudo docker run -i -t -d -p 5672:5672 hub.c.163.com/library/rabbitmq
 * 启动 rabbitmq 的mqtt 插件
 
 ```
-docker exec -it  'rabbitmq container' rabbitmq-plugins enable rabbitmq_mqt
+docker exec -it  'rabbitmq container' rabbitmq-plugins enable rabbitmq_mqtt
 ```
 * java-rabbitmq-client 
 
