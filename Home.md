@@ -3,7 +3,7 @@
 # 学习
 * [Linux](linux)
 * [docker](docker)
-* [rabbitmq](rabbitmq)
+* [rabbitmq mqtt-docker](rabbitmq)
 
 * [git](git)
 * [maven](maven)
