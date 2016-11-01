@@ -27,3 +27,7 @@ sudo yum install docker-engine
 ```
 sudo systemctl enable docker.service
 ```
+*  启动 docker 
+```
+sudo systemctl start docker
+```
