@@ -22,3 +22,8 @@ EOF
 ```
 sudo yum install docker-engine
 ```
+
+*  启动 docker service.
+```
+sudo systemctl enable docker.service
+```
