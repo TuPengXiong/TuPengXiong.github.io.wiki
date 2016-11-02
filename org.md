@@ -1,3 +1,4 @@
+```
 1、下载64位deb文件包
 wget http://download.oray.com/peanuthull/linux/phddns_2.0.6_amd64.deb
 
@@ -43,3 +44,6 @@ crtl+x crtl+c
 /var/log/phddns.log 
 查看日志的命令：
 [root@localhost ~]# tail /var/log/phddns.log
+```
+
+来源 http://bluegemyf.blog.163.com/blog/static/11816340201571181221133/
