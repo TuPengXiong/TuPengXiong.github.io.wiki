@@ -36,7 +36,7 @@ sudo systemctl start docker
 
 ```
 # 下载 rabbitmq 镜像 端口映射 fork 运行
-docker run -itd -p 8883:8883 -p 1883:1883 -p 5617:5671 -p 5672:5672 -p 4369:4369 -p 25672:25672 docker.io/rabbitmq
+docker run -itd -p 8883:8883 -p 1883:1883 -p 5617:5671 -p 5672:5672 -p 15672:15672 -p 4369:4369 -p 25672:25672 docker.io/rabbitmq
 ```
 
 * docker ps 
@@ -48,6 +48,17 @@ docker run -itd -p 8883:8883 -p 1883:1883 -p 5617:5671 -p 5672:5672 -p 4369:4369
 ```
 docker exec -it  1b7b52b7fb40 rabbitmq-plugins enable rabbitmq_mqtt
 ```
+
+* 加载rabbitmq的rabbitmq_management插件 1b7b52b7fb40 为容器id
+```
+docker exec -it  1b7b52b7fb40 rabbitmq-plugins enable rabbitmq_management
+
+#访问 rabbitmq 管理
+http:localhost:15672
+
+用户名：密码 guest:guest
+```
+
 
 # java client 使用 eclipse.paho 测试
 
