@@ -120,3 +120,7 @@ package tpx.rabbitmq;
     }
 ```
 
+* docker的用户
+```
+sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
+```
