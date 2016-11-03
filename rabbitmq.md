@@ -1,6 +1,8 @@
-# centOS docker 安装
+# rabbitmq 
 
 [rabbitmq-流程](rabbitmq-流程)
+
+* docker 安装
 * yum 更新
 
 ```
