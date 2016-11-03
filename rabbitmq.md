@@ -103,9 +103,7 @@ docker exec -it 7a189affa24c rabbitmq-plugins enable rabbitmq_web_mqtt
 
 #访问 rabbitmq 管理
 http:localhost:15672
-
 用户名：密码 guest:guest
-```
 
 
 # java client 使用 eclipse.paho 测试
