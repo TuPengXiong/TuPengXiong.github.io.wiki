@@ -170,7 +170,7 @@ package tpx.rabbitmq;
 sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
 ```
 
-# 测试 rabbitmq_web_mqtt
+# 测试 rabbitmq_web_mqtt 使用 eclipse paho-mqtt/1.0.1/mqttws31.js
 ```
 <!doctype html>
 <html>
