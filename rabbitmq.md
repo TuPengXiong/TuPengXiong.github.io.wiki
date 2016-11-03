@@ -56,7 +56,7 @@ docker exec -it  1b7b52b7fb40 rabbitmq-plugins enable rabbitmq_mqtt
 ```
 docker exec -it  1b7b52b7fb40 rabbitmq-plugins enable rabbitmq_management
 ```
-* 加载 rabbitmq_web_mqtt 插件 js webSocket使用
+* 加载 rabbitmq_web_mqtt 插件 js webSocket使用 默认端口 15675
 
  1. 由于rabbitmq_web_mqtt 插件 在rabbitmq中不存在，我们需要手动将其资源添加到 
     rabbitmq_server-version/plugins (depending on where it was installed) 的位置
@@ -170,4 +170,65 @@ package tpx.rabbitmq;
 * docker的用户
 ```
 sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
+```
+
+# 测试 rabbitmq_web_mqtt
+```
+<!doctype html>
+<html lang="zh-CN" ng-app="q-wap-front" class="no-js">
+<head>
+    <title>小皇叔</title>
+    <meta charset="utf-8">
+    <!--
+    说明：
+    该目录下仅仅可做效果图，不强调业务逻辑 测试master
+    -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.js" type="text/javascript"></script>
+</head>
+
+<body layout ng-cloak>
+<script>
+
+    // Create a client instance
+    client = new Paho.MQTT.Client("192.168.0.13", 15675, "/ws","clientId");
+
+    // set callback handlers
+    client.onConnectionLost = onConnectionLost;
+    client.onMessageArrived = onMessageArrived;
+
+    // connect the client
+    client.connect({onSuccess:onConnect});
+
+
+    // called when the client connects
+    function onConnect() {
+        // Once a connection has been made, make a subscription and send a message.
+        console.log("onConnect");
+        client.subscribe("World");
+        message = new Paho.MQTT.Message("Hello");
+        message.destinationName = "World";
+        client.send(message);
+    }
+
+    // called when the client loses its connection
+    function onConnectionLost(responseObject) {
+        if (responseObject.errorCode !== 0) {
+            console.log("onConnectionLost:"+responseObject.errorMessage);
+        }
+    }
+
+    // called when a message arrives
+    function onMessageArrived(message) {
+        console.log("onMessageArrived:"+message.payloadString);
+    }
+</script>
+</body>
+
+</html>
+
 ```
