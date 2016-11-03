@@ -47,14 +47,33 @@ docker run -itd -p 8883:8883 -p 1883:1883 -p 5617:5671 -p 5672:5672 -p 15672:156
 1b7b52b7fb40        docker.io/rabbitmq   "docker-entrypoint.sh"   2 minutes ago       Up 2 minutes        0.0.0.0:1883->1883/tcp, 0.0.0.0:4369->4369/tcp, 0.0.0.0:5672->5672/tcp, 0.0.0.0:8883->8883/tcp, 0.0.0.0:25672->25672/tcp, 0.0.0.0:5617->5671/tcp   sad_kare
 ```
 
-* 加载rabbitmq的mqtt插件 1b7b52b7fb40 为容器id
+* 加载rabbitmq的mqtt插件 1b7b52b7fb40 为容器id  默认端口号为 1883 ssl:8883
 ```
 docker exec -it  1b7b52b7fb40 rabbitmq-plugins enable rabbitmq_mqtt
 ```
 
-* 加载rabbitmq的rabbitmq_management插件 1b7b52b7fb40 为容器id
+* 加载rabbitmq的rabbitmq_management插件 1b7b52b7fb40 为容器id 默认端口号为 15672
 ```
 docker exec -it  1b7b52b7fb40 rabbitmq-plugins enable rabbitmq_management
+
+* 加载 rabbitmq_web_mqtt 插件 
+
+ 1. 由于rabbitmq_web_mqt 插件 在rabbitmq中不存在，我们需要手动将其资源添加到 
+    rabbitmq_server-version/plugins (depending on where it was installed) 的位置
+    在docker中进入相应的容器
+```
+docker exec -it  1b7b52b7fb40 /bin/bash
+
+cd  /usr/lib/rabbitmq/lib/rabbitmq_server-3.6.5/plugins
+
+
+```
+
+ 1. [installing-plugins](http://www.rabbitmq.com/installing-plugins.html)
+
+
+
+
 
 #访问 rabbitmq 管理
 http:localhost:15672
