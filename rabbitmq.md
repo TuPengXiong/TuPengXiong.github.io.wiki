@@ -55,7 +55,7 @@ docker exec -it  1b7b52b7fb40 rabbitmq-plugins enable rabbitmq_mqtt
 * 加载rabbitmq的rabbitmq_management插件 1b7b52b7fb40 为容器id 默认端口号为 15672
 ```
 docker exec -it  1b7b52b7fb40 rabbitmq-plugins enable rabbitmq_management
-
+```
 * 加载 rabbitmq_web_mqtt 插件 
 
  1. 由于rabbitmq_web_mqt 插件 在rabbitmq中不存在，我们需要手动将其资源添加到 
@@ -63,7 +63,7 @@ docker exec -it  1b7b52b7fb40 rabbitmq-plugins enable rabbitmq_management
     在docker中进入相应的容器
 ```
 docker exec -it  1b7b52b7fb40 /bin/bash
-
+```
 cd  /usr/lib/rabbitmq/lib/rabbitmq_server-3.6.5/plugins
 
 
