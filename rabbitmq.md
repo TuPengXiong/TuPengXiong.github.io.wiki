@@ -175,14 +175,10 @@ sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
 # 测试 rabbitmq_web_mqtt
 ```
 <!doctype html>
-<html lang="zh-CN" ng-app="q-wap-front" class="no-js">
+<html>
 <head>
-    <title>小皇叔</title>
+    <title>rabbitmq_web_mqtt test</title>
     <meta charset="utf-8">
-    <!--
-    说明：
-    该目录下仅仅可做效果图，不强调业务逻辑 测试master
-    -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -228,7 +224,5 @@ sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
     }
 </script>
 </body>
-
 </html>
-
 ```
