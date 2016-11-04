@@ -487,10 +487,6 @@ public class RabbitmqAMQP {
 }
 
 ```
-* docker的用户
-```
-sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
-```
 
 # 测试 rabbitmq_web_mqtt 使用 eclipse paho-mqtt/1.0.1/mqttws31.js
 ```
@@ -546,3 +542,49 @@ sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
 </body>
 </html>
 ```
+
+* docker的用户
+```
+sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
+```
+
+# ssl 连接 需要证书 请参照官网 http://www.rabbitmq.com/ssl.html
+
+1. 目录创建均在docker 目录的 /etc/rabbitmq/ 下面
+```
+root@f9ac9a9d630a:/etc/rabbitmq# ls
+all_cacerts.pem  client  enabled_plugins  rabbitmq.config  server  testca
+```
+1. 配送文件修改 /etc/rabbitmq/rabbitmq.config
+```
+%% Disable SSLv3.0 support, leaves TLSv1.0 enabled.
+[
+ {ssl, [{versions, ['tlsv1.2', 'tlsv1.1', tlsv1]}]},
+ {rabbit, [
+           {loopback_users, [ ]},
+           {ssl_listeners, [5671]},
+           {ssl_options, [{cacertfile,"/etc/rabbitmq/testca/cacert.pem"},
+                          {certfile,  "/etc/rabbitmq/server/cert.pem"},
+                          {keyfile,   "/etc/rabbitmq/server/key.pem"},
+                          %%是否验证
+			  {verify,     verify_peer},   
+                          %%验证签名失败 拒绝
+                          {fail_if_no_peer_cert, true}, 
+                          {versions, ['tlsv1.2', 'tlsv1.1', tlsv1]} //
+                         ]}
+          ]},
+ {rabbitmq_mqtt, [
+                  {ssl_listeners,[8883]},
+                  {tcp_listeners,[1883]},
+		  {ssl_cert_login, true},
+		  {default_user,     <<"guest">>},
+                  {default_pass,     <<"guest">>},
+                  {allow_anonymous,  true},
+                  {vhost,            <<"/">>},
+                  {exchange,         <<"amq.topic">>},
+                  {subscription_ttl, 1800000}
+          ]}
+].
+
+```
+
