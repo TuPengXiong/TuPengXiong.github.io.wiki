@@ -117,7 +117,7 @@ http:localhost:15672
 </dependency>
 ```
 
-# 测试代码
+# eclipse.paho测试代码
 
 ```
 package tpx.rabbitmq;
@@ -207,7 +207,286 @@ public class RabbitMQMqttPaho {
 	}
 }
 ```
+# RabbitmqAMQP测试代码
 
+# 加载maven依赖
+```
+<dependency>
+			<groupId>com.rabbitmq</groupId>
+			<artifactId>amqp-client</artifactId>
+			<version>3.6.5</version>
+		</dependency>
+```
+#client.java 通用
+```
+package tpx.rabbitmq;
+
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.util.concurrent.TimeoutException;
+
+import com.rabbitmq.client.Channel;
+import com.rabbitmq.client.Connection;
+import com.rabbitmq.client.ConnectionFactory;
+/**
+ * 建立链接和创建CHANNAL
+ * @author tpx
+ *
+ */
+public class Client {
+
+	private String userName;
+	private String password;
+	private String host;
+	private String virtualHost;
+	private int port;
+	
+	private Connection connection;
+	private Channel channel;
+	public static ConnectionFactory factory = new ConnectionFactory();
+
+	public Client(String host, int port, String userName,
+			String password, String virtualHost){
+		this.host = host;
+		this.password = password;
+		this.userName = userName;
+		this.port = port;
+		this.virtualHost = virtualHost;
+	}
+
+	/**
+	 * 获取与mq server的连接
+	 * 
+	 * @param host
+	 * @param port
+	 * @param userName
+	 * @param password
+	 * @param virtualHost
+	 * @return
+	 * @throws TimeoutException 
+	 * @throws IOException 
+	 */
+	public Connection getConnection() throws IOException, TimeoutException {
+		if (userName != null) {
+			factory.setUsername(userName);
+		}
+		if (password != null) {
+			factory.setPassword(password);
+		}
+		if (virtualHost != null) {
+			factory.setVirtualHost(virtualHost);
+		}
+		factory.setHost(host);
+		factory.setPort(port);
+		factory.setRequestedHeartbeat(60); //设置心跳测试 单位s
+		factory.setAutomaticRecoveryEnabled(true); //自动连接
+		connection = factory.newConnection(); //获取链接
+		return connection;
+	}
+
+	/**
+	 * 获取与mq server的连接
+	 * 
+	 * @param uri
+	 * @return
+	 * @throws TimeoutException
+	 * @throws IOException
+	 * @throws URISyntaxException
+	 * @throws NoSuchAlgorithmException
+	 * @throws KeyManagementException
+	 */
+	public Connection getConnection(String uri) throws IOException,
+			TimeoutException, KeyManagementException, NoSuchAlgorithmException,
+			URISyntaxException {
+		// factory.setUri("amqp://userName:password@hostName:portNumber/virtualHost");
+		factory.setUri(uri);
+		connection = factory.newConnection();
+		return connection;
+	}
+
+	/**
+	 * 创建Channel
+	 * @return
+	 * @throws IOException
+	 */
+	public Channel createChannel() throws IOException {
+		  channel = connection.createChannel();
+		  return channel;
+	}
+
+	/**
+	 * 关闭连接
+	 */
+	public void closeConnection() {		
+		if (channel != null) {
+			try {
+				channel.close();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} catch (TimeoutException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+		
+		if (connection != null) {
+			try {
+				connection.close();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+	}
+	
+	
+	public static void main(String[] args) {
+		Client client = new Client("192.168.0.13", 5672, null,
+				null, null);
+		try {
+		Connection connection = client.getConnection();
+		//	Connection connection = client.getConnection("amqps://guest:guest@test13.kingsilk.xyz:5671");
+			System.out.println("connectioned");
+			Channel channel = connection.createChannel(10086);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (TimeoutException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		//client.closeConnection();
+	}
+}
+
+```
+# RabbitmqAMQP.java 文件 测试
+```
+package tpx.rabbitmq;
+
+import java.io.IOException;
+import java.util.concurrent.TimeoutException;
+
+import com.rabbitmq.client.AMQP.Queue.BindOk;
+import com.rabbitmq.client.AMQP.Queue.DeclareOk;
+import com.rabbitmq.client.AMQP;
+import com.rabbitmq.client.Channel;
+import com.rabbitmq.client.Connection;
+import com.rabbitmq.client.DefaultConsumer;
+import com.rabbitmq.client.Envelope;
+
+/**
+ * AMQP 测试
+ * 
+ * @author tpx
+ *
+ */
+public class RabbitmqAMQP {
+
+	private String exchangeName;
+	private String routingKey;
+	private Channel channel;
+
+	public RabbitmqAMQP(Channel channel, String exchangeName, String routingKey)
+			throws IOException {
+		this.channel = channel;
+		this.exchangeName = exchangeName;
+		this.routingKey = routingKey;
+	}
+
+	/**
+	 * 发布信息
+	 * 
+	 * @param data
+	 * @throws IOException
+	 */
+	public void publish(String data) throws IOException {
+		byte[] messageBodyBytes = data.getBytes();
+		channel.basicPublish(exchangeName, routingKey, null, messageBodyBytes);
+	}
+
+	/**
+	 * 创建Exchange
+	 * 
+	 * @return
+	 * @throws IOException
+	 */
+	private BindOk createExchange(String queueName) throws IOException {
+		//申明 exchange  类型是 topic  持久化
+		channel.exchangeDeclare(exchangeName, "topic", true);
+		/**
+		 * 声明一个消息队列
+		 * 
+		 * @param queue
+		 *            消息队列名字
+		 * @param durable
+		 *            持久化
+		 * @param exclusive
+		 *            排他队列
+		 * @param autoDelete
+		 *            自动删除，如果该队列没有任何订阅的消费者的话，该队列会被自动删除。这种队列适用于临时队列。
+		 * @param arguments
+		 *            other properties (construction arguments) for the queue
+		 * @return a declaration-confirm method to indicate the queue was
+		 *         successfully declared
+		 * @throws java.io.IOException
+		 *             if an error is encountered
+		 */
+		DeclareOk declareOk = channel.queueDeclare(queueName, false, false,
+				false, null);
+		declareOk.getQueue();
+		// exchangeName 和 routingKey进行队列绑定
+		BindOk bindOk = channel.queueBind(queueName, exchangeName, routingKey);
+		return bindOk;
+	}
+
+	public static void main(String[] args) {
+
+		Client client = new Client("192.168.0.13", 5672, "guest", "guest", "/");
+		try {
+			// 获取连接
+			Connection connection = client.getConnection();
+			// 创建 Channel
+			final Channel channel = connection.createChannel();
+			// exchangeName 为 amq.topic;routingKey 为World
+			RabbitmqAMQP publish = new RabbitmqAMQP(channel, "amq.topic",
+					"World");
+			// 创建queue
+			publish.createExchange("public");
+			// 发送消息
+			for (int i = 0; i < 1; i++) {
+				publish.publish("发送消息--tpx" + i);
+			}
+
+			//消息监听
+			channel.basicConsume("public", false, "test", new DefaultConsumer(
+					channel) {
+				public void handleDelivery(String consumerTag,
+						Envelope envelope, AMQP.BasicProperties properties,
+						byte[] body) throws IOException {
+
+					System.out.println("确认收到的消息:" + new String(body));
+					channel.basicAck(envelope.getDeliveryTag(), false);// 确认收到的消息
+				}
+			});
+			// publish.receive();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (TimeoutException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		// client.closeConnection();
+	}
+}
+
+```
 * docker的用户
 ```
 sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
