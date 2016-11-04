@@ -555,7 +555,7 @@ sudo docker exec -it 1a90547000a8 rabbitmqctl -n  rabbit@1a90547000a8 list_users
 root@f9ac9a9d630a:/etc/rabbitmq# ls
 all_cacerts.pem  client  enabled_plugins  rabbitmq.config  server  testca
 ```
-1. 配送文件修改 /etc/rabbitmq/rabbitmq.config
+1. 配置文件修改 /etc/rabbitmq/rabbitmq.config
 ```
 %% Disable SSLv3.0 support, leaves TLSv1.0 enabled.
 [
@@ -587,4 +587,114 @@ all_cacerts.pem  client  enabled_plugins  rabbitmq.config  server  testca
 ].
 
 ```
+1. 将docker的 cert.pem 保存到本地 并设置密码 为 MySecretPassword
 
+```
+复制 签名文件到 192.168.0.64:/home/tpx/
+scp -r /etc/rabbitmq/ tpx@192.168.0.64:/home/tpx/
+
+退出容器 ctrl+c ctrl+d 
+
+这时需要保存镜像文件 
+docker commit 容器id 镜像名字
+
+杀死以前的进程 防止端口冲突
+docker kill  容器id
+
+启动
+docker run -itd -p 8883:8883 -p 1883:1883 -p 5617:5671 -p 5672:5672 -p 15672:15672 -p 15675:15675 -p 4369:4369 -p 25672:25672 镜像名字
+
+本机执行 并设置密码 为 MySecretPassword
+keytool -import -alias server1 -file /home/tpx/server/cert.pem -keystore /home/tpx/rabbitstore
+
+```
+
+# ssl连接测试
+
+```
+package tpx.rabbitmq;
+
+import java.io.*;
+import java.security.*;
+
+import javax.net.ssl.*;
+
+import com.rabbitmq.client.*;
+/**
+ * ssl 证书连接
+ * @author tpx
+ *
+ */
+public class RabbitmqCert {
+	public static void main(String[] args) throws Exception {
+
+		// 加载客户端证书
+		char[] keyPassphrase = "MySecretPassword".toCharArray();
+		KeyStore ks = KeyStore.getInstance("PKCS12");
+		ks.load(new FileInputStream("/home/tpx/client/keycert.p12"),
+				keyPassphrase);
+
+		KeyManagerFactory kmf = KeyManagerFactory.getInstance("SunX509");
+		kmf.init(ks, keyPassphrase);
+
+		// 加载store的key
+		char[] trustPassphrase = "MySecretPassword".toCharArray();
+		KeyStore tks = KeyStore.getInstance("JKS");
+		tks.load(new FileInputStream("/home/tpx/rabbitstore"), trustPassphrase);
+
+		TrustManagerFactory tmf = TrustManagerFactory.getInstance("SunX509");
+		tmf.init(tks);
+
+		// ssl协议
+		SSLContext c = SSLContext.getInstance("TLSv1.1");
+		c.init(kmf.getKeyManagers(), tmf.getTrustManagers(), null);
+
+		ConnectionFactory factory = new ConnectionFactory();
+		factory.setHost("test13.kingsilk.xyz");
+		factory.setPort(5671);
+		factory.useSslProtocol(c);
+		/*
+		 * factory.setUri("amqps://tpx:tpx@test13.kingsilk.xyz:5671/test");
+		 * factory.useSslProtocol(c);
+		 */
+		Connection conn = factory.newConnection();
+		final Channel channel = conn.createChannel();
+
+		channel.queueDeclare("public", false, false, false, null);
+		channel.basicPublish("amq.topic", "World", null,
+				"Hello, World".getBytes());
+		
+		channel.basicConsume("public", false, "test",
+				new DefaultConsumer(channel) {
+					public void handleDelivery(String consumerTag,
+							Envelope envelope, AMQP.BasicProperties properties,
+							byte[] body) throws IOException {
+
+						System.out.println("确认收到的消息:"+new String(body));
+						channel.basicAck(envelope.getDeliveryTag(), false);//确认收到的消息
+					}
+				});
+		
+
+		/*单条消息
+		 * GetResponse chResponse = channel.basicGet("public", false);
+		if (chResponse == null) {
+			System.out.println("No message retrieved");
+		} else {
+			byte[] body = chResponse.getBody();
+			System.out.println("Recieved: " + new String(body));
+		}*/
+
+		// channel.close();
+		// conn.close();
+	}
+}
+```
+
+# 总结
+
+1. 经测试 js 和 amqp 和 paho 和 cert 四者的信息可以进行通信
+
+1. 其 js和paho 测试使用的 mqtt 默认使用的exchange 是 amq.topic
+
+1. amqp 的api完全可以代替 paho ，可以不使用 paho的 api
