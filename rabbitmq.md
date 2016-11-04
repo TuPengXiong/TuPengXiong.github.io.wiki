@@ -131,7 +131,7 @@ import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
 /**
- * 发布
+ * 发布/订阅
  * 
  * @author tpx
  *
@@ -159,31 +159,19 @@ public class RabbitMQMqttPaho {
 			System.out.println("Connected");
 			System.out.println("Publishing message: " + content);
 
-			// 发送100次
-			for (int i = 0; i < 1; i++) {
-				MqttMessage message = new MqttMessage((content + i).getBytes());
-				message.setQos(qos);
-				
-				//发布消息
-				sampleClient.publish(topic, message);
-				System.out.println("Message published");
-			}
-
+			
 			//订阅
 			sampleClient.subscribe("World");
 
 			sampleClient.setCallback(new MqttCallback() {
 				public void messageArrived(String topic, MqttMessage message)
 						throws Exception {
-					System.out.println(message.getId() + topic);
+			
 					System.out.println("messageArrived:"
 							+ new String(message.getPayload()));
-					System.out.println(message.isRetained());
-					// TODO 最多接收50条消息，然后 System.exit() , 模拟程序异常终止，
-					// 并再次开启，判断是否接收到剩下的50条消息
-
 				}
 
+				// FIXME: 这个的具体含义是？
 				public void deliveryComplete(IMqttDeliveryToken token) {
 					System.out.println("deliveryComplete:"
 							+ token.getMessageId());
@@ -193,6 +181,18 @@ public class RabbitMQMqttPaho {
 					System.out.println("connectionLost:" + cause);
 				}
 			});
+			
+			
+			// 发送100次
+			for (int i = 0; i < 1; i++) {
+				MqttMessage message = new MqttMessage((content + i).getBytes());
+				message.setQos(qos);
+				
+				//发布消息
+				sampleClient.publish(topic, message);
+				System.out.println("Message published");
+			}
+			
 			// sampleClient.disconnect();
 			// System.out.println("Disconnected");
 			// System.exit(0);
