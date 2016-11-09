@@ -29,7 +29,7 @@
 * js
    * js [常用](js)
 * 微信开发
-  * 微信第三方平台 (WeixinComponent)
+  * [微信第三方平台] (WeixinComponent)
 
 #常用工具
 * [ubuntu上使用微信](ubuntu-weixin)
