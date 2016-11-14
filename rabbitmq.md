@@ -39,7 +39,7 @@ sudo systemctl start docker
 
 ```
 # 下载 rabbitmq 镜像 端口映射 fork 运行
-docker run -itd -p 8883:8883 -p 1883:1883 -p 5617:5671 -p 5672:5672 -p 15672:15672 -p 15675:15675 -p 4369:4369 -p 25672:25672 docker.io/rabbitmq
+docker run -itd -p 8883:8883 -p 1883:1883 -p 5671:5671 -p 5672:5672 -p 15672:15672 -p 15675:15675 -p 4369:4369 -p 25672:25672 docker.io/rabbitmq
 ```
 
 * docker ps 
@@ -85,7 +85,7 @@ docker commit 1b7b52b7fb40 rabbitmq
 docker kill 1b7b52b7fb40
 
 启动 rabbitmq（commit的tag值） 而不是 docker.io/rabbitmq
-docker run -itd -p 8883:8883 -p 1883:1883 -p 5617:5671 -p 5672:5672 -p 15672:15672 -p 15675:15675 -p 4369:4369 -p 25672:25672 rabbitmq
+docker run -itd -p 8883:8883 -p 1883:1883 -p 5671:5671 -p 5672:5672 -p 15672:15672 -p 15675:15675 -p 4369:4369 -p 25672:25672 rabbitmq
 
 找到启动的容器id
 docker ps 
@@ -105,6 +105,11 @@ docker exec -it 7a189affa24c rabbitmq-plugins enable rabbitmq_web_mqtt
 http:localhost:15672
 用户名：密码 guest:guest
 
+# 设置默认的用户名和密码 和默认的vhost
+```
+docker run -itd -p 8883:8883 -p 1883:1883 -p 5671:5671 -p 5672:5672 -p 15672:15672 -p 15675:15675 -p 4369:4369 -p 25672:25672 -e RABBITMQ_DEFAULT_USER=user -e RABBITMQ_DEFAULT_PASS=password -e RABBITMQ_DEFAULT_VHOST=my_vhost       rabbitmq
+
+```
 
 # java client 使用 eclipse.paho 测试
 
