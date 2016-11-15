@@ -38,4 +38,4 @@
 
 # more
 
-* 串口(minicom)
+* [串口](minicom)
