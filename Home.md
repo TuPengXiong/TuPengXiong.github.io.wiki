@@ -35,3 +35,7 @@
 * [ubuntu上使用微信](ubuntu-weixin)
 
 * [花生壳](org)
+
+# more
+
+* 串口(minicom)
