@@ -33,7 +33,7 @@
 
 #常用工具
 * [ubuntu上使用微信](ubuntu-weixin)
-
+* [nginx](nginx)
 * [花生壳](org)
 
 # more
