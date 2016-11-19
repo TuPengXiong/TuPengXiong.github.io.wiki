@@ -45,3 +45,9 @@ rpm -q ntp
 时间同步
 ntpdate -u cn.pool.ntp.org
 ```
+1. yum 更新
+```
+yum update
+```
+
+1. 安装docker 参考
