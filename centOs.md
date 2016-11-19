@@ -50,4 +50,4 @@ ntpdate -u cn.pool.ntp.org
 yum update
 ```
 
-1. 安装docker 参考
+1. 安装docker [参考](https://github.com/TuPengXiong/TuPengXiong.github.io/wiki/centOS%20docker%20install)
