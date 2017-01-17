@@ -1,4 +1,4 @@
-#安装mysql 
+# 安装mysql 
 ```
 sudo docker run -itd --name mysql \
 -e MYSQL_ROOT_PASSWORD=mysql \
@@ -6,3 +6,12 @@ sudo docker run -itd --name mysql \
 mysql
 
 ```
+# 进入容器
+```
+sudo docker exec -it mysql bash
+```
+
+# 进入mysql
+```
+mysql -u root -p mysql
+``` 
