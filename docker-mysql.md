@@ -15,3 +15,19 @@ sudo docker exec -it mysql bash
 ```
 mysql -u root -p mysql
 ``` 
+
+# 创建数据库 删除数据库
+```
+drop database test
+create database test;
+```
+
+# 创建表 删除表 
+```
+create table user
+(
+id 数据类型,
+username String,
+password String,
+)
+```
