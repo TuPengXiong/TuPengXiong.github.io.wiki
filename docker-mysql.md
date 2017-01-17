@@ -43,6 +43,10 @@ alter table user add primary key(id)
 alter table user drop primary key
 //删除表
 drop table user;
+//描述表
+desc user;
+//显示当前数据库有哪些表
+show tables;
 ```
 
 
