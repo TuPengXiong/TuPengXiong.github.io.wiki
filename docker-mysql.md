@@ -49,4 +49,28 @@ desc user;
 show tables;
 ```
 
+# 存储过程
 
+```
+//创建存粗过程
+DELIMITER $$
+
+CREATE PROCEDURE `new_procedure` (OUT s int)
+BEGIN
+select count(*) into s from user;
+END
+
+//查看储存过程
+show create procedure user_count;
+//查看储存函数
+show create function user_count;
+删除存储过程：
+drop procedure user_count;
+
+//使用存储过程
+SET @p_in=1; 
+CALL user_count(@p_in)
+
+//获取结果
+select @p_in
+```
