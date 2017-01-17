@@ -56,10 +56,10 @@ insert into user values(100002,"tpx2","tpx2");
 # 存储过程
 
 ```
-//创建存粗过程
+//创建存储过程 OUT|IN|INOUT
 DELIMITER $$
 
-CREATE PROCEDURE `new_procedure` (OUT s int)
+CREATE PROCEDURE `user_count` (OUT s int)
 BEGIN
 select count(*) into s from user;
 END
