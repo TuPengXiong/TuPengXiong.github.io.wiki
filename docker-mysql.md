@@ -16,14 +16,19 @@ sudo docker exec -it mysql bash
 mysql -u root -p mysql
 ``` 
 
-# 创建数据库 删除数据库
+# 创建数据库 
 ```
 drop database test
+//删除数据库
 create database test;
 ```
 
-# 创建表 删除表  添加主键 
+# 使用哪个数据库
+```
+use test
+```
 
+# 创建表 
 ```
 create table user
 (
@@ -32,8 +37,12 @@ username varchar(255) NOT NULL,
 password varchar(255) NOT NULL,
 primary key(id)
 )
+//添加主键 
+alter table user add primary key(id)
 //删除主键
 alter table user drop primary key
+//删除表
+drop table user;
 ```
 
 
