@@ -80,12 +80,10 @@ select @p_in
 ```
 
 
-1. 备份MySQL数据库的命令
+# 备份MySQL数据库的命令
 ```
 mysqldump -hhostname -uusername -ppassword databasename > backupfile.sql
 ```
-1. 备份MySQL数据库为带删除表的格式
-
 1. 备份MySQL数据库为带删除表的格式，能够让该备份覆盖已有数据库而不需要手动删除原有数据库。
 ```
 mysqldump -–add-drop-table -uusername -ppassword databasename > backupfile.sql
