@@ -22,12 +22,18 @@ drop database test
 create database test;
 ```
 
-# 创建表 删除表 
+# 创建表 删除表  添加主键 
+
 ```
 create table user
 (
-id 数据类型,
-username String,
-password String,
+id int not null,
+username varchar(255) NOT NULL,
+password varchar(255) NOT NULL,
+primary key(id)
 )
+//删除主键
+alter table user drop primary key
 ```
+
+
