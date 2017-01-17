@@ -47,6 +47,10 @@ drop table user;
 desc user;
 //显示当前数据库有哪些表
 show tables;
+//表添加数据
+insert into user values(100000,"tpx","tpx");
+insert into user values(100001,"tpx1","tpx1");
+insert into user values(100002,"tpx2","tpx2");
 ```
 
 # 存储过程
