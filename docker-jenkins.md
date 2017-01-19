@@ -43,3 +43,13 @@ server {
 }
 
 ```
+
+### 访问 jenkins 
+```
+http://ci2.kingsilk.xyz
+
+默认密码 存放在 ：/var/jenkins_home/secrets/initialAdminPassword
+
+docker exec -it jenkins bash
+cat  /var/jenkins_home/secrets/initialAdminPassword
+```
