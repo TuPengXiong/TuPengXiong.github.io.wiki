@@ -20,3 +20,13 @@ mp mysql 的端口号 默认3306
 ```
 http://127.0.0.1:1880/
 ```
+
+### 进入后选择开源版 需要登录 添加用户 
+```
+/opt/zbox/auth/adduser.sh
+
+输入用户名和密码  admin admin
+使用admin admin登录
+```
+
+
