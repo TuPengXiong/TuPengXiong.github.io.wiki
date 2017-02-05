@@ -199,3 +199,317 @@ public class CachingConnectionFactoryDemo {
 }
 
 ```
+
+# code
+
+```
+package xyz.kingsilk.qh.service.amqp
+
+import com.rabbitmq.client.AMQP.Queue.DeclareOk
+import com.rabbitmq.client.Channel
+import org.springframework.amqp.core.BindingBuilder
+import org.springframework.amqp.core.Exchange
+import org.springframework.amqp.core.Queue
+import org.springframework.amqp.core.TopicExchange
+import org.springframework.amqp.rabbit.connection.CachingConnectionFactory
+import org.springframework.amqp.rabbit.core.RabbitAdmin
+import org.springframework.amqp.rabbit.core.RabbitTemplate
+import org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer
+import org.springframework.retry.backoff.ExponentialBackOffPolicy
+import org.springframework.retry.support.RetryTemplate
+
+class QhAmqpDevice {
+
+    CachingConnectionFactory connectionFactory
+    RabbitTemplate rabbitTemplate
+    RabbitAdmin rabbitAdmin
+    SimpleMessageListenerContainer container
+    RetryTemplate retryTemplate
+    String[] queues = ["status", "cmd"]
+    String exchage = "amq.topic"
+    String routingKeyPrefix = "dev."
+    AmqpMessageListener amqpMessageListener
+    boolean enabled = false
+
+    /**
+     * 链接amqp，使用默认设置
+     * @param connectionFactory
+     * @param rabbitTemplate
+     * @param rabbitAdmin
+     */
+    public QhAmqpDevice(CachingConnectionFactory connectionFactory, RabbitTemplate rabbitTemplate, RabbitAdmin rabbitAdmin) {
+
+        this.connectionFactory = connectionFactory;
+        this.rabbitTemplate = rabbitTemplate;
+        this.rabbitAdmin = rabbitAdmin
+        for (String queue : queues) {
+            Queue q = new Queue(queue);
+            rabbitAdmin.declareQueue(q);
+            TopicExchange exchange = new TopicExchange(exchage);
+            rabbitAdmin.declareExchange(exchange);
+            rabbitAdmin.declareBinding(BindingBuilder.bind(q).to(exchange).with(routingKeyPrefix + queue + ".*"))
+        }
+        setRetryTemplate();
+    }
+
+    public QhAmqpDevice(CachingConnectionFactory connectionFactory, RabbitTemplate rabbitTemplate, RabbitAdmin rabbitAdmin, boolean enabled, amqpMessageListener) {
+
+        this.connectionFactory = connectionFactory;
+        this.rabbitTemplate = rabbitTemplate;
+        this.rabbitAdmin = rabbitAdmin
+        this.enabled = enabled
+        this.amqpMessageListener = amqpMessageListener
+        for (String queue : queues) {
+            Queue q = new Queue(queue);
+            rabbitAdmin.declareQueue(q);
+            TopicExchange exchange = new TopicExchange(exchage);
+            rabbitAdmin.declareExchange(exchange);
+            rabbitAdmin.declareBinding(BindingBuilder.bind(q).to(exchange).with(routingKeyPrefix + queue + ".*"))
+        }
+        setRetryTemplate();
+        if (enabled) {
+            setMessageListener();
+        }
+    }
+
+
+    public QhAmqpDevice(CachingConnectionFactory connectionFactory, RabbitTemplate rabbitTemplate, RabbitAdmin rabbitAdmin, String[] queues, String exchage, String routingKeyPrefix) {
+        this.queues = queues;
+        this.exchage = exchage;
+        this.routingKeyPrefix = routingKeyPrefix
+        this.connectionFactory = connectionFactory;
+        this.rabbitTemplate = rabbitTemplate;
+        this.rabbitAdmin = rabbitAdmin
+        for (String queue : queues) {
+            Queue q = new Queue(queue);
+            rabbitAdmin.declareQueue(q);
+            TopicExchange exchange = new TopicExchange(exchage);
+            rabbitAdmin.declareExchange(exchange);
+            rabbitAdmin.declareBinding(BindingBuilder.bind(q).to(exchange).with(routingKeyPrefix + queue + ".*"))
+        }
+        setRetryTemplate();
+    }
+
+    public QhAmqpDevice(CachingConnectionFactory connectionFactory, RabbitTemplate rabbitTemplate, RabbitAdmin rabbitAdmin, String[] queues, String exchage, String routingKeyPrefix, boolean enabled, amqpMessageListener) {
+        this.queues = queues;
+        this.exchage = exchage;
+        this.enabled = enabled
+        this.routingKeyPrefix = routingKeyPrefix
+        this.connectionFactory = connectionFactory;
+        this.rabbitTemplate = rabbitTemplate;
+        this.rabbitAdmin = rabbitAdmin
+        this.amqpMessageListener = amqpMessageListener
+        for (String queue : queues) {
+            Queue q = new Queue(queue);
+            rabbitAdmin.declareQueue(q);
+            TopicExchange exchange = new TopicExchange(exchage);
+            rabbitAdmin.declareExchange(exchange);
+            rabbitAdmin.declareBinding(BindingBuilder.bind(q).to(exchange).with(routingKeyPrefix + queue + ".*"))
+        }
+        setRetryTemplate();
+        if (enabled) {
+            setMessageListener();
+        }
+
+    }
+
+    /**
+     * 消息监听
+     */
+    protected void setMessageListener() {
+        container = new SimpleMessageListenerContainer();
+        container.setConnectionFactory(connectionFactory);
+        container.setMessageListener(amqpMessageListener);
+        for (String queue : queues) {
+            container.addQueueNames(queue)
+        }
+        container.start();
+    }
+
+    /**
+     *
+     */
+    protected void setRetryTemplate() {
+        retryTemplate = new RetryTemplate();
+        ExponentialBackOffPolicy backOffPolicy = new ExponentialBackOffPolicy();
+        // 重新实例化 延迟时间
+        backOffPolicy.setInitialInterval(500);
+        //重新链接次数
+        backOffPolicy.setMultiplier(10.0);
+        // 最多延迟时间 10s
+        backOffPolicy.setMaxInterval(10000);
+        retryTemplate.setBackOffPolicy(backOffPolicy);
+        rabbitTemplate.setRetryTemplate(retryTemplate)
+    }
+
+    /**
+     * 容器添加队列
+     * @param queues
+     */
+    public void containerAddQueues(Queue... queues) {
+        container.addQueues(queues)
+    }
+
+    /**
+     * 容器添加队列
+     * @param queues
+     */
+    public void containerAddQueueNames(String... names) {
+        container.addQueues(names)
+    }
+
+    /**
+     * 发布消息
+     * @param exchangeName
+     * @param routingKey
+     * @param message
+     * @return
+     */
+    public Object publish(String exchangeName, String routingKey, Object message) {
+        try {
+            Object reply = rabbitTemplate.convertSendAndReceive(exchangeName, routingKey, message);
+            return reply
+        } catch (Exception e) {
+
+            return null
+        }
+    }
+
+    /**
+     * 申明一个exchange
+     * @param exchange
+     * @return
+     */
+    public boolean declareExchange(Exchange exchange) {
+        try {
+            rabbitAdmin.declareExchange(exchange)
+            return true
+        } catch (Exception e) {
+
+            return false
+        }
+    }
+    /**
+     * 申明一个exchange
+     * @param exchange
+     * @return
+     */
+    public boolean declareExchaneges(Channel channel, Exchange... exchange) {
+        try {
+            rabbitAdmin.declareExchanges(channel, exchange)
+            return true
+        } catch (Exception e) {
+
+            return false
+        }
+    }
+
+    /**
+     * 申明一个队列
+     * @param queueName ;队列名字
+     * @return
+     * 队列的名字
+     */
+    public String declareQueue(String queueName) {
+        try {
+            Queue queue = new Queue(queueName);
+            return rabbitAdmin.declareQueue(queue);
+        } catch (Exception e) {
+
+            return null
+        }
+    }
+
+    /**
+     * 申明一个队列
+     * @param queue ;队列
+     * @return
+     * 队列的名字
+     */
+    public String declareQueue(Queue queue) {
+        try {
+            return rabbitAdmin.declareQueue(queue);
+        } catch (Exception e) {
+            return null
+        }
+    }
+
+    /**
+     * 申明队列
+     * @param queue ;队列
+     * @return
+     * 队列的名字
+     */
+    public DeclareOk[] declareQueues(Channel channel, Queue... queue) {
+        try {
+            return rabbitAdmin.declareQueues(channel, queue);
+        } catch (Exception e) {
+
+            return null
+        }
+    }
+
+    /**
+     * 绑定
+     * @param binding
+     * @return
+     */
+    public boolean declareBinding(final Binding binding) {
+        try {
+            rabbitAdmin.declareBinding(binding)
+            return true
+        } catch (Exception e) {
+
+            return false
+        }
+    }
+
+    /**
+     *  绑定
+     * @param queue
+     * @param exchange
+     * @param routingKey
+     * @return
+     */
+    public boolean declareBinding(Queue queue, Exchange exchange, String routingKey) {
+        try {
+            rabbitAdmin.declareBinding(BindingBuilder.bind(queue).to(exchange).with(routingKey))
+            return true
+        } catch (Exception e) {
+
+            return false
+        }
+    }
+
+    /**
+     * 关闭链接
+     * @return
+     */
+    public boolean closeConnectionFactory() {
+        try {
+            if (!connectionFactory) {
+                connectionFactory.destroy();
+            }
+            return true
+        } catch (Exception e) {
+
+            return false
+        }
+    }
+
+    /**
+     * 关注并获取消息
+     */
+    public Object subscribe(String queueName) {
+        try {
+            return rabbitTemplate.receiveAndConvert(queueName)
+        } catch (Exception e) {
+
+            return null
+        }
+    }
+
+
+}
+
+```
