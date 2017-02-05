@@ -50,4 +50,4 @@ this is ==
 [\[百度\]\(链接标记\)](http://www.baidu.com)
 
 
-![百度图片](http://www.spasvo.com/news/Images/news_show_right01.jpg "图片测试")
+![百度图片](https://avatars3.githubusercontent.com/u/10990088?v=3&s=400 "图片测试")
