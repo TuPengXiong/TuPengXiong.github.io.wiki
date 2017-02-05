@@ -1,0 +1,17 @@
+### 禅道是一个项目管理软件 [官网](http://www.zentao.net/)
+
+# 禅道的安装 （开源版）
+
+1. 官网下载 ZenTaoPMS.9.0.stable.zbox_64.tar.gz 9.0版本的开源禅道包
+
+1. 解压 tar -zvxf ZenTaoPMS.9.0.stable.zbox_64.tar.gz
+
+1. sudo mv zbox/ /opt/ 将解压的文件放到 /opt 目录下
+
+1. 修改端口 /opt/zbox/etc/apache/httpd.conf 第五行 货使用以下命令 启动禅道
+```
+/opt/zbox/zbox -ap 1880 -mp 3306
+
+ap 端口号 默认80
+mp mysql 的端口号 默认3306
+```
