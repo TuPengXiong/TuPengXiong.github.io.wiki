@@ -4,7 +4,7 @@
 * [Linux](linux)
 * [docker](docker)
 * [rabbitmq mqtt-docker](rabbitmq)
-* [Spring rabbit](Spring rabbit)
+* [spring rabbit code](Spring rabbit)
 * [git](git)
 * [maven](maven)
 * [java](java)
