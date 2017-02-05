@@ -34,6 +34,7 @@
 
 #常用工具
 * [ubuntu上使用微信](ubuntu-weixin)
+* [禅道](zentao)
 * [nginx](nginx)
 * [花生壳](org)
 
