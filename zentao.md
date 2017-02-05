@@ -25,8 +25,8 @@ http://127.0.0.1:1880/
 ```
 cd /opt/zbox/auth
 ./adduser.sh
-输入用户名和密码  admin admin
-使用admin admin登录
+输入用户名和密码  admin adminadmin
+使用admin adminadmin登录
 ```
 
 
