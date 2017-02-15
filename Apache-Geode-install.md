@@ -1,4 +1,4 @@
-# Apache Geode install
+# Apache Geode 特性和安装
 
 ## 特性
 1. High Read-and-Write Throughput //高读写吞吐量
