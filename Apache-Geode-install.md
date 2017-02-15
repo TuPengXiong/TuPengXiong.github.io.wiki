@@ -226,3 +226,10 @@ Process ID: 24399
 Log File: /home/tpx/server2/server2.log
 ....
 ```
+
+## 关闭
+```
+shutdown --include-locators=true
+
+exit
+```
