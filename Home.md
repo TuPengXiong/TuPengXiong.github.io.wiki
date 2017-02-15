@@ -28,6 +28,9 @@
    * Zookeeper [安装](Zookeeper-install)
    * ZookeeperAPI [JAVA](Zookeeper-JAVA)
 
+* Apache Geode
+   * Apache Geode [安装](Apache Geode-install)
+   * Apache Geode API [JAVA](Apache Geode-JAVA)
 * nodejs
  * nodejs [安装](nodejs-install)
 
