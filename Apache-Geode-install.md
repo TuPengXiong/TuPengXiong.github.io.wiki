@@ -1,6 +1,6 @@
 # Apache Geode install
 
-* 特性
+## 特性
 1. High Read-and-Write Throughput //高读写吞吐量
 1. Low and Predictable Latency //低和可预测的延迟
 1. High Scalability //高扩展性
