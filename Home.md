@@ -23,6 +23,11 @@
 * ElasticSearch
    * ElasticSearch [安装](ElasticSearch-install)
    * ElasticSearchAPI [JAVA-2.4.1](ElasticSearch-JAVA)
+
+* Zookeeper
+   * Zookeeper [安装](Zookeeper-install)
+   * ZookeeperAPI [JAVA](Zookeeper-JAVA)
+
 * nodejs
  * nodejs [安装](nodejs-install)
 
