@@ -52,3 +52,5 @@ gfsh version
 出现版本
 1.0.0-incubating
 ```
+
+## 使用 ```gfsh``` 启动服务
