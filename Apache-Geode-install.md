@@ -13,3 +13,16 @@
 1. Client/Server Security //客户/服务器安全
 1. Multisite Data Distribution //多点数据分布
 1. Continuous Querying //连续查询
+
+## 环境要求
+
+1. jdk8 及以上
+1. 系统时间同步正确 比如使用 Network Time Protocol (NTP) 
+1. 主机名和主机文件正确 影响 ```gfsh```
+1. 取消 SYN cookies 
+```
+编辑 /etc/sysctl.conf
+net.ipv4.tcp_syncookies = 0
+重启
+sysctl -p
+```
