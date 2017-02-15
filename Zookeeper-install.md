@@ -1,8 +1,9 @@
 # Zookeeper 服务器安装
 
 ## 数据模型
-Zookeeper 会维护一个具有层次关系的数据结构，它非常类似于一个标准的文件系统，如 所示：
+Zookeeper 会维护一个具有层次关系的数据结构，它非常类似于一个标准的文件系统，如 图所示：
 ![模型](http://www.ibm.com/developerworks/cn/opensource/os-cn-zookeeper/image001.gif)
+
 Zookeeper 这种数据结构有如下这些特点：
 
 1. 每个子目录项如 NameService 都被称作为 znode，这个 znode 是被它所在的路径唯一标识，如 Server1 这个 znode 的标识为 /NameService/Server1
