@@ -26,3 +26,29 @@ net.ipv4.tcp_syncookies = 0
 重启
 sysctl -p
 ```
+
+## 安装 
+1. JDK 环境配置
+```
+export JAVA_HOME=/usr/local/jdk1.8.0_60/
+export PATH=$JAVA_HOME/bin:$PATH
+source /etc/profile
+```
+1. 下载 apache-geode包 http://geode.incubator.apache.org/
+```
+apache-geode-1.0.0-incubating.tar.gz
+```
+1. 解压 添加环境变量 检验
+```
+tar -zvxf apache-geode-1.0.0-incubating.tar.gz 
+
+export APACHE_GEODE_HOME=/usr/local/apache-geode-1.0.0-incubating/
+export PATH=$APACHE_GEODE_HOME/bin:$PATH 
+source /etc/profile
+```
+1. 检验
+```
+gfsh version
+出现版本
+1.0.0-incubating
+```
