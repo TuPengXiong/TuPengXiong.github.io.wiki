@@ -226,7 +226,63 @@ Process ID: 24399
 Log File: /home/tpx/server2/server2.log
 ....
 ```
+## 平行启动服务
+```
+start server --name=server1 --server-port=40411
+显示:
+Starting a Geode Server in /home/username/my_geode/server1...
+............................................................................
+............................................................................
+日志:
+[info 2015/01/14 09:08:13.610 PST server1 <main> tid=0x1] Region /regionA has pot
+entially stale data. It is waiting for another member to recover the latest data.
+  My persistent id:
 
+    DiskStore ID: 8e2d99a9-4725-47e6-800d-28a26e1d59b1
+    Name: server1
+    Location: /192.0.2.0:/home/username/my_geode/server1/.
+
+  Members with potentially new data:
+  [
+    DiskStore ID: 2e91b003-8954-43f9-8ba9-3c5b0cdd4dfa
+    Name: server2
+    Location: /192.0.2.0:/home/username/my_geode/server2/.
+  ]
+  Use the "gfsh show missing-disk-stores" command to see all disk stores that
+are being waited on by other members.
+
+重新开一个命令窗口:
+gfsh
+connect --locator=localhost[10334]
+显示:
+Connecting to Locator at [host=localhost, port=10334] ..
+Connecting to Manager at [host=ubuntu.local, port=1099] ..
+Successfully connected to: [host=ubuntu.local, port=1099]
+启动server2:
+start server --name=server2 --server-port=40412
+显示:
+Server in /home/username/my_geode/server1 on ubuntu.local[40411] as server1 is currently online.
+Process ID: 3402
+Uptime: 1 minute 46 seconds
+Geode Version: 1.0.0
+Java Version: 1.8.0_60
+Log File: /home/username/my_geode/server1/server1.log
+JVM Arguments: -Dgemfire.default.locators=192.0.2.0[10334] -Dgemfire.use-cluster-configuration=true
+-XX:OnOutOfMemoryError=kill -KILL %p -Dgemfire.launcher.registerSignalHandlers=true
+-Djava.awt.headless=true -Dsun.rmi.dgc.server.gcInterval=9223372036854775806
+Class-Path: /home/username/Apache_Geode_Linux/lib/gemfire.jar:
+/home/username/Apache_Geode_Linux/lib/server-dependencies.jar
+
+gfsh>list members
+  Name   | Id
+-------- | -------------------------------------------------
+locator1 | 172.16.109.1(locator1:20717:locator)<ec><v0>:1024
+server1  | 172.16.109.1(server1:25751)<v7>:1025
+server2  | 172.16.109.1(server2:27273)<v8>:1026
+
+server1 也起来了
+
+```
 ## 关闭
 ```
 shutdown --include-locators=true
