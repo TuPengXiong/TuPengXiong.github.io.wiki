@@ -58,6 +58,90 @@ WatchedEvent state:SyncConnected type:None path:null
 
 [zk: 127.0.0.1:2181(CONNECTED) 0] 
 
+```
 
+5 第4 步连接到服务器之后
 
+```
+查看命令：
+[zkshell: 0] help
+ZooKeeper host:port cmd args
+        get path [watch]
+        ls path [watch]
+        set path data [version]
+        delquota [-n|-b] path
+        quit
+        printwatches on|off
+        createpath data acl
+        stat path [watch]
+        listquota path
+        history
+        setAcl path acl
+        getAcl path
+        sync path
+        redo cmdno
+        addauth scheme auth
+        delete path [version]
+        setquota -n|-b val path
+查看node 节点：
+[zk: 127.0.0.1:2181(CONNECTED) 8] ls /
+[zookeeper]
+
+创建 node 节点：
+[zk: 127.0.0.1:2181(CONNECTED) 8] crete zk_test my_data
+Created /zk_test
+
+查看node 节点：
+[zk: 127.0.0.1:2181(CONNECTED) 8] ls /
+[zookeeper,zk_test]
+
+获取node节点信息:
+[zk: 127.0.0.1:2181(CONNECTED) 8] get /zk_test
+my_data
+cZxid = 5
+ctime = Fri Jun 05 13:57:06 PDT 2009
+mZxid = 5
+mtime = Fri Jun 05 13:57:06 PDT 2009
+pZxid = 5
+cversion = 0
+dataVersion = 0
+aclVersion = 0
+ephemeralOwner = 0
+dataLength = 7
+numChildren = 0
+
+改变node节点信息
+[zk: 127.0.0.1:2181(CONNECTED) 10] set /zk_test junk
+cZxid = 0x4
+ctime = Wed Feb 15 10:00:22 CST 2017
+mZxid = 0x5
+mtime = Wed Feb 15 10:07:25 CST 2017
+pZxid = 0x4
+cversion = 0
+dataVersion = 1  //数据版本修改
+aclVersion = 0
+ephemeralOwner = 0x0
+dataLength = 4  //数据长度改变
+numChildren = 0
+
+删除node节点信息
+delete /zk_test
+```
+
+6 单击集群配置文件 conf/zoo.cfg
+```
+单机：
+tickTime=2000
+dataDir=/var/lib/zookeeper
+clientPort=2181
+
+集群：
+tickTime=2000
+dataDir=/var/lib/zookeeper
+clientPort=2181
+initLimit=5
+syncLimit=2
+server.1=zoo1:2888:3888
+server.2=zoo2:2888:3888
+server.3=zoo3:2888:3888
 ```
