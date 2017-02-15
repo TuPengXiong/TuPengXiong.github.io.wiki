@@ -54,3 +54,175 @@ gfsh version
 ```
 
 ## 使用 ```gfsh``` 启动服务
+
+1.gfsh 进入管理命令行
+
+```
+gfsh
+gfsh help 
+```
+
+2.开启一个 locator
+
+```
+start locator --name=locator1
+出现：
+Starting a Geode Locator in /home/tpx/locator1...
+......
+Locator in /home/tpx/locator1 on 172.16.109.1[10334] as locator1 is currently online.
+Process ID: 20717
+Uptime: 3 seconds
+GemFire Version: 1.0.0-incubating
+Java Version: 1.8.0_20
+Log File: /home/tpx/locator1/locator1.log
+JVM Arguments: -Dgemfire.enable-cluster-configuration=true -Dgemfire.load-cluster-configuration-from-dir=false -Dgemfire.launcher.registerSignalHandlers=true -Djava.awt.headless=true -Dsun.rmi.dgc.server.gcInterval=9223372036854775806
+Class-Path: /home/tpx/apache-geode-1.0.0-incubating/lib/geode-core-1.0.0-incubating.jar:/home/tpx/apache-geode-1.0.0-incubating/lib/geode-dependencies.jar
+
+Successfully connected to: JMX Manager [host=172.16.109.1, port=1099]
+
+Cluster configuration service is up and running.
+```
+
+3.start pulse
+
+```
+start pulse
+出现：
+Launched Geode Pulse
+
+并弹出一个管理界面 默认用户和密码是admin:admin
+```
+
+4.开启服务
+```
+start server --name=server1 --server-port=40411
+```
+
+5. 创建一个复制区域
+```
+create region --name=regionA --type=REPLICATE_PERSISTENT
+显示:
+Member  | Status
+------- | --------------------------------------
+server1 | Region "/regionA" created on "server1"
+
+列出集群区域
+list regions
+
+列出 locator and cache servers
+list members
+
+查看区域的信息
+describe region --name=regionA
+```
+
+6.添加数据到区域中 ```put```
+```
+put --region=regionA --key="1" --value="one"
+```
+
+7.查询区域数据 ```query```
+```
+query --query="select * from /regionA"
+```
+
+8.关闭服务 
+```
+stop server --name=server1
+```
+
+9.开启服务 
+```
+start server --name=server1 --server-port=40411
+```
+
+10.检验集群影响
+
+```
+gfsh>start server --name=server2 --server-port=40412
+Starting a Geode Server in /home/tpx/server2...
+.......
+Server in /home/tpx/server2 on 172.16.109.1[40412] as server2 is currently online.
+Process ID: 24399
+Uptime: 3 seconds
+GemFire Version: 1.0.0-incubating
+Java Version: 1.8.0_20
+Log File: /home/tpx/server2/server2.log
+JVM Arguments: -Dgemfire.default.locators=172.16.109.1[10334] -Dgemfire.use-cluster-configuration=true -Dgemfire.http-service-port=8080 -Dgemfire.start-dev-rest-api=false -XX:OnOutOfMemoryError=kill -KILL %p -Dgemfire.launcher.registerSignalHandlers=true -Djava.awt.headless=true -Dsun.rmi.dgc.server.gcInterval=9223372036854775806
+Class-Path: /home/tpx/apache-geode-1.0.0-incubating/lib/geode-core-1.0.0-incubating.jar:/home/tpx/apache-geode-1.0.0-incubating/lib/geode-dependencies.jar
+           
+gfsh>describe region --name=regionA
+..........................................................
+Name            : regionA
+Data Policy     : persistent replicate
+Hosting Members : server2
+                  server1
+
+Non-Default Attributes Shared By Hosting Members  
+
+ Type  |    Name     | Value
+------ | ----------- | --------------------
+Region | data-policy | PERSISTENT_REPLICATE
+       | size        | 2
+       | scope       | distributed-ack
+gfsh>put --region=regionA --key="3" --value="three"
+Result      : true
+Key Class   : java.lang.String
+Key         : 3
+Value Class : java.lang.String
+Old Value   : <NULL>
+
+gfsh>stop server --name=server1
+Stopping Cache Server running in /home/tpx/server1 on 172.16.109.1[40411] as server1...
+Process ID: 24080
+Log File: /home/tpx/server1/server1.log
+....
+gfsh>query --query="select * from /regionA"
+
+Result     : true
+startCount : 0
+endCount   : 20
+Rows       : 3
+
+Result
+------
+two
+one
+three
+
+NEXT_STEP_NAME : END
+           
+gfsh>list members
+  Name   | Id
+-------- | -------------------------------------------------
+locator1 | 172.16.109.1(locator1:20717:locator)<ec><v0>:1024
+server2  | 172.16.109.1(server2:24399)<v4>:1026
+
+gfsh>put --region=regionA --key="4" --value="four"
+Result      : true
+Key Class   : java.lang.String
+Key         : 4
+Value Class : java.lang.String
+Old Value   : <NULL>
+
+
+gfsh>describe region --name=regionA
+..........................................................
+Name            : regionA
+Data Policy     : persistent replicate
+Hosting Members : server2
+
+Non-Default Attributes Shared By Hosting Members  
+
+ Type  |    Name     | Value
+------ | ----------- | --------------------
+Region | data-policy | PERSISTENT_REPLICATE
+       | size        | 4
+       | scope       | distributed-ack
+
+gfsh>stop server --name=server2
+Stopping Cache Server running in /home/tpx/server2 on 172.16.109.1[40412] as server2...
+Process ID: 24399
+Log File: /home/tpx/server2/server2.log
+....
+```
