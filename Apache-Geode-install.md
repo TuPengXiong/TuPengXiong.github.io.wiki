@@ -289,3 +289,10 @@ shutdown --include-locators=true
 
 exit
 ```
+
+
+###集群
+```
+start locator --name="locators13" --enable-cluster-configuration=true --bind-address=192.168.0.13 --mcast-port=0 --hostname-for-clients=192.168.0.13 --J="-Dgemfire.distributed-system-id=13" --J="-Dgemfire.remote-locators=192.168.0.64[10334]"
+
+```
