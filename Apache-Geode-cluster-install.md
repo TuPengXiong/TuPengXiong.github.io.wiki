@@ -1,6 +1,6 @@
 # apache geode 多机集群
 
-### 思路
+### 思路:
 
 1. Configuring Peer-to-Peer Discovery （配置对等发现）
 1. 每台机器创建单独的locator（定位器） 
