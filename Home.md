@@ -30,6 +30,7 @@
 
 * Apache Geode
    * Apache Geode [安装](Apache Geode-install)
+   * Apache Geode [多机集群](Apache Geode-cluster-install)
    * Apache Geode API [JAVA](Apache Geode-JAVA)
 
 * Quartz 
