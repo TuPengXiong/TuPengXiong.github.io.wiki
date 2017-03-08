@@ -13,5 +13,17 @@
 1. （可选）使用配置多站点（WAN）事件队列中的说明配置网关发送方队列的持久性，绑定和/或分派器线程
 
 
-### 实施：采用（采用 docker实施）
-1. 
+### 实施（采用 docker实施 两容器模拟多机）
+* docker 获取 apachegeode/geode
+```
+sudo docker pull apachegeode/geode
+```
+
+* 开启 apachegeode/geode 容器 geode-1
+```
+sudo docker run -itd --name geode-1 apachegeode/geode 
+```
+* 开启 apachegeode/geode 容器 geode-2
+```
+sudo docker run -itd --name geode-2 apachegeode/geode 
+```
