@@ -1,4 +1,4 @@
-* 流程图 [转摘来自]（http://blog.csdn.net/zuoluoboy/article/details/19766131）
+* 流程图 [转摘来自](http://blog.csdn.net/zuoluoboy/article/details/19766131)
 
 ![流程图](http://img.my.csdn.net/uploads/201304/13/1365825529_4693.png)
 
