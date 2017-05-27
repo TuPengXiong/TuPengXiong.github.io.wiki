@@ -27,11 +27,11 @@ Filename                                Type            Size    Used    Priority
 
 64-256G物理内存，SWAP 设置为16G。
 ```
-*. 关闭交换分区
+* 关闭交换分区
 ```
 swapoff /var/spool/swap
 ```
-*. 创建分区
+* 创建分区
 ```
 通过dd命令增加swap
 dd if=/dev/zero of=/var/swap bs=1024 count=2048000
