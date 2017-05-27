@@ -4,3 +4,4 @@
 * [command](linux_command)
 
 * [常见问题](problem)
+* [swap分区](swap)
