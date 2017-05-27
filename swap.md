@@ -31,7 +31,7 @@ Filename                                Type            Size    Used    Priority
 ```
 swapoff /var/spool/swap
 ```
-1. 
+1. 创建分区
 ```
 通过dd命令增加swap
 dd if=/dev/zero of=/var/swap bs=1024 count=2048000
