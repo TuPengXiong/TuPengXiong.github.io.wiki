@@ -1,3 +1,3 @@
 # Hadoop
-* 简述
-* 安装
+* [简述](introduce)
+* [安装](install)
