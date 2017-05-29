@@ -11,7 +11,7 @@
 * [markdown](markdown)
 * [Grails在Ubuntu上的配置](grails-settings)
 * [Grails-mongodb的配置](grail-mongodb)
-
+* [Hadoop](Hadoop)
 * Mongodb
    * TODO [GORM API](gorm-mongodb) 
    * Ubuntu [安装](mongodb-install) 
