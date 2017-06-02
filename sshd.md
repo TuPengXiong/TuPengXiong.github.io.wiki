@@ -12,11 +12,15 @@
 使用语法和基本范例: 
 
 语法格式：[ -D  |  -L  |  -R ]
+
         [   帮定地址:   ]  转发端口 [ : 主机 : 主机端口 ]
+
         [ bind_address: ]  port     [ : host : hostport ]
 
  -D [bind_address:]port  动态正向代理转发
+
  -L [bind_address:]port:host:hostport 本地正向转发
+
  -R [bind_address:]port:host:hostport 远端反向转发
 
 **注意: 请指定大于1024的监听端口，在Linux系统只有root才有权限指定小于1024的端口。**
