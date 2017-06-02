@@ -33,12 +33,12 @@
 
 建立连线到远端server，并正向转发本地的8080端口到远端主机的localhost的80端口：
 ```
- ssh jason@server -N -g -L 8080:localhost:80;#连接之后在前端运行；
- ssh jason@server -N -g -L 8080:localhost:80 -f;#连接之后转入后端运行;
+ ssh root@server -N -g -L 8080:localhost:80;#连接之后在前端运行；
+ ssh root@server -N -g -L 8080:localhost:80 -f;#连接之后转入后端运行;
 ```
 
 建立连线到远端server，并反向转发远端的8080端口到本地主机(localhost)的80端口：
 ```
- ssh jason@server -N -g -R 8080:localhost:80;#连接之后在前端运行；
- ssh jason@server -N -g -R 8080:localhost:80 -f;#连接之后转入后端运行;
+ ssh root@server -N -g -R 8080:localhost:80;#连接之后在前端运行；
+ ssh root@server -N -g -R 8080:localhost:80 -f;#连接之后转入后端运行;
 ```
