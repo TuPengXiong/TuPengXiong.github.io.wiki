@@ -8,9 +8,8 @@
 -f option, which instructs ssh to put itself in the background after authentication. 
 -g option, which permits other hosts to use port forwards
 ```
-─────────────────────────────────
+
 使用语法和基本范例: 
-─────────────────────────────────
 
 语法格式：[ -D  |  -L  |  -R ]
         [   帮定地址:   ]  转发端口 [ : 主机 : 主机端口 ]
