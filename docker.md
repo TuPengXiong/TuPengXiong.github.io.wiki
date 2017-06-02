@@ -13,3 +13,5 @@
 * [mysql](docker-mysql)
 
 * [jenkins](docker-jenkins)
+
+* [solr](solr)
