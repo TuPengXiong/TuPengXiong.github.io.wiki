@@ -13,8 +13,6 @@
 
 语法格式：[ -D  |  -L  |  -R ]
 
-        [   帮定地址:   ]  转发端口 [ : 主机 : 主机端口 ]
-
         [ bind_address: ]  port     [ : host : hostport ]
 
  -D [bind_address:]port  动态正向代理转发
