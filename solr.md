@@ -14,7 +14,8 @@ mkdir mysolrhome
 
 sudo chown 8983:8983 mysolrhome
 
-docker run -itd -p 8983:8983 -v $PWD/mysolrhome:/mysolrhome --name=solr -e SOLR_HOME=/mysolrhome solr \
+docker run -itd -p 8983:8983 -v $PWD/mysolrhome:/mysolrhome \
+                   --name=solr -e SOLR_HOME=/mysolrhome solr \
    bash -c "cp -R /opt/solr/server/solr/* /mysolrhome && exec docker-entrypoint.sh solr"
 ```
 
