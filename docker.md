@@ -15,3 +15,4 @@
 * [jenkins](docker-jenkins)
 
 * [solr](solr)
+* [redis](redis)
