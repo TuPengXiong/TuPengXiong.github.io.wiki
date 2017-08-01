@@ -120,3 +120,28 @@ gunzip < backupfile.sql.gz | mysql -uusername -ppassword databasename
 ```
 mysqldump -uusername -ppassword databasename | mysql –host=*.*.*.* -C databasename
 ```
+
+# mysql 安装 win10 系统
+
+## 安装包下载
+1. [官网下载链接](https://cdn.mysql.com//Downloads/MySQL-5.6/mysql-5.6.37-winx64.zip)
+1. 5.6.37版本
+
+## 安装
+1. 环境变量PATH添加mysql   d:\mysql-5.6.37-winx64\bin
+1. 管理员安装 mysql  否则启动报错
+```
+cmd 
+mysqld -install
+net start mysql
+```
+
+## 进入 mysql
+```
+mysql 此版本默认没有密码
+mysql -uroot -p 
+
+# 设置密码
+UPDATE mysql.user SET PASSWORD=PASSWORD('root') WHERE USER='root';
+flush privileges;
+```
