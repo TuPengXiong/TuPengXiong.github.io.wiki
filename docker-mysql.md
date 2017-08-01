@@ -1,4 +1,4 @@
-# 安装mysql 
+# 安装mysql docker
 ```
 sudo docker run -itd --name mysql \
 -e MYSQL_ROOT_PASSWORD=mysql \
@@ -6,12 +6,12 @@ sudo docker run -itd --name mysql \
 mysql
 
 ```
-# 进入容器
+## 进入容器
 ```
 sudo docker exec -it mysql bash
 ```
 
-# 进入mysql
+## 进入mysql
 ```
 mysql -u root -p mysql
 ``` 
@@ -23,12 +23,12 @@ drop database test
 create database test;
 ```
 
-# 使用哪个数据库
+## 使用哪个数据库
 ```
 use test
 ```
 
-# 创建表 
+## 创建表 
 ```
 create table user
 (
@@ -53,7 +53,7 @@ insert into user values(100001,"tpx1","tpx1");
 insert into user values(100002,"tpx2","tpx2");
 ```
 
-# 存储过程
+## 存储过程
 
 ```
 //创建存储过程 OUT|IN|INOUT
@@ -80,43 +80,43 @@ select @p_in
 ```
 
 
-# 备份MySQL数据库的命令
+## 备份MySQL数据库的命令
 ```
 mysqldump -hhostname -uusername -ppassword databasename > backupfile.sql
 ```
-### 备份MySQL数据库为带删除表的格式，能够让该备份覆盖已有数据库而不需要手动删除原有数据库。
+## 备份MySQL数据库为带删除表的格式，能够让该备份覆盖已有数据库而不需要手动删除原有数据库。
 ```
 mysqldump -–add-drop-table -uusername -ppassword databasename > backupfile.sql
 ```
-### 直接将MySQL数据库压缩备份
+## 直接将MySQL数据库压缩备份
 ```
 mysqldump -hhostname -uusername -ppassword databasename | gzip > backupfile.sql.gz
 ```
-### 备份MySQL数据库某个(些)表
+## 备份MySQL数据库某个(些)表
 ```
 mysqldump -hhostname -uusername -ppassword databasename specific_table1 specific_table2 > backupfile.sql
 ```
-### 同时备份多个MySQL数据库
+## 同时备份多个MySQL数据库
 ```
 mysqldump -hhostname -uusername -ppassword –databases databasename1 databasename2 databasename3 > multibackupfile.sql
 ```
-### 仅仅备份数据库结构
+## 仅仅备份数据库结构
 ```
 mysqldump –no-data –databases databasename1 databasename2 databasename3 > structurebackupfile.sql
 ```
-### 备份服务器上所有数据库
+## 备份服务器上所有数据库
 ```
 mysqldump –all-databases > allbackupfile.sql
 ```
-### 还原MySQL数据库的命令
+## 还原MySQL数据库的命令
 ```
 mysql -hhostname -uusername -ppassword databasename < backupfile.sql
 ```
-### 还原压缩的MySQL数据库
+## 还原压缩的MySQL数据库
 ```
 gunzip < backupfile.sql.gz | mysql -uusername -ppassword databasename
 ```
-### 将数据库转移到新服务器
+## 将数据库转移到新服务器
 ```
 mysqldump -uusername -ppassword databasename | mysql –host=*.*.*.* -C databasename
 ```
