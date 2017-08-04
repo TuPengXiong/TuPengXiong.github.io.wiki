@@ -4,7 +4,7 @@
 # 获取当前时间
 date=$(date +%Y-%m-%d_%H:%M:%S)
 echo $date
-grep  -r 'Failed password for root from' /var/log/secure|awk '{print $11}'|sort|uniq -c>/data0/scripts/ip.deny
+grep  -r 'Failed password' /var/log/secure|awk '{print $(NF-3)}'|sort|uniq -c>/data0/scripts/ip.deny
 echo '==============登录失败的IP============'
 cat /data0/scripts/ip.deny|awk '{print "IP:"$2"失败次数:"$1}'
 #cat ip.deny|awk '{print "sshd:"$2" deny"}'
