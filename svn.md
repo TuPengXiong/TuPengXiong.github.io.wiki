@@ -53,15 +53,20 @@ user = test2
 ```
 # 启动服务
 ```
-svnserve -d -r /data0/svn/repo/ \
+
+svnserve -d -r /data0/svn/ \  
 --listen-port 3690 \
 --listen-host 0.0.0.0 \
 --log-file /data0/svn/repo/svn.log \
 --pid-file /data0/svn/repo/svn.pid
+
+注意 ：-d -r /data0/svn/ 只需要到根目录，不需要到仓库目录
 ```
 ## 访问测试
 ```
 svn co svn://127.0.0.1/repo
+
+ps:repo 是仓库名字
 ```
 ## svnadmin --help
 ```
