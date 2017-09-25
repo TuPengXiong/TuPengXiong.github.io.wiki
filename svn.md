@@ -64,9 +64,35 @@ svnserve -d -r /data0/svn/ \
 ```
 ## 访问测试
 ```
-svn co svn://127.0.0.1/repo
-
+svn co svn://127.0.0.1/repo auth
+接下来根据提示 输入用户名和密码就OK了
 ps:repo 是仓库名字
+
+svn co svn://127.0.0.1/repo auth
+
+Authentication realm: <svn://127.0.0.1:3690> 276ac2e0-90f5-497e-b321-8b49695c8d28
+Password for 'root': ***********
+
+Authentication realm: <svn://127.0.0.1:3690> 276ac2e0-90f5-497e-b321-8b49695c8d28
+Username: test 
+Password for 'test ': **************
+
+
+-----------------------------------------------------------------------
+ATTENTION!  Your password for authentication realm:
+
+   <svn://127.0.0.1:3690> 276ac2e0-90f5-497e-b321-8b49695c8d28
+
+can only be stored to disk unencrypted!  You are advised to configure
+your system so that Subversion can store passwords encrypted, if
+possible.  See the documentation for details.
+
+You can avoid future appearances of this warning by setting the value
+of the 'store-plaintext-passwords' option to either 'yes' or 'no' in
+'/root/.subversion/servers'.
+-----------------------------------------------------------------------
+Store password unencrypted (yes/no)? yes
+
 ```
 ## svnadmin --help
 ```
