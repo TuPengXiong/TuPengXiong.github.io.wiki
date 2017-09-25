@@ -53,7 +53,11 @@ user = test2
 ```
 # 启动服务
 ```
-svnserve -d -r /data0/svn/repo
+svnserve -d -r /data0/svn/repo/ \
+--listen-port 3690 \
+--listen-host 0.0.0.0 \
+--log-file /data0/svn/repo/svn.log \
+--pid-file /data0/svn/repo/svn.pid
 ```
 ## 访问测试
 ```
