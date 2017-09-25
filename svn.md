@@ -1,0 +1,42 @@
+# svn [官网](https://tortoisesvn.net)
+
+## ubuntu 搭建svnserver
+```
+apt-get install subversion
+```
+## svnadmin --help
+```
+general usage: svnadmin SUBCOMMAND REPOS_PATH  [ARGS & OPTIONS ...]
+Subversion repository administration tool.
+Type 'svnadmin help <subcommand>' for help on a specific subcommand.
+Type 'svnadmin --version' to see the program version and FS modules.
+
+Available subcommands:
+   crashtest
+   create
+   delrevprop
+   deltify
+   dump
+   freeze
+   help (?, h)
+   hotcopy
+   info
+   list-dblogs
+   list-unused-dblogs
+   load
+   lock
+   lslocks
+   lstxns
+   pack
+   recover
+   rmlocks
+   rmtxns
+   setlog
+   setrevprop
+   setuuid
+   unlock
+   upgrade
+   verify
+
+```
+
