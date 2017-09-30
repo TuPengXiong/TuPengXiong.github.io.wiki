@@ -1,6 +1,6 @@
 # FTP服务器搭建
 
-1. 首先服务器要安装ftp软件,查看是否已经安装ftp软件下：
+## 首先服务器要安装ftp软件,查看是否已经安装ftp软件下：
 ```  
    #which vsftpd
 ```   
@@ -9,19 +9,19 @@
 apt-get install vsftpd 
 yum install vsftpd
 ```
-2. 查看ftp 服务器状态     
+## 查看ftp 服务器状态     
 ```   
   #service vsftpd status
 ```
-3. 启动ftp服务器    
+## 启动ftp服务器    
 ``` 
    #service vsftpd start
 ```
-4. 重启ftp服务器 
+## 重启ftp服务器 
 ```
    #service vsftpd restart
 ```
-5. 查看服务有没有启动
+## 查看服务有没有启动
    
 ```
    #netstat -an | grep 21
@@ -30,7 +30,7 @@ yum install vsftpd
    如果看到以上信息，证明ftp服务已经开启。
 
 
-6.下面是添加ftpuser用户，设置根目录为/home/u1,禁止此用户登录SSH的权限，并限制其访问其它目录。
+## 下面是添加ftpuser用户，设置根目录为/home/u1,禁止此用户登录SSH的权限，并限制其访问其它目录。
 * 修改 /etc/vsftpd.conf配置文件
 ```
 vim /etc/vsftpd.conf
