@@ -28,6 +28,8 @@ yum install vsftpd
    tcp        0      0 0.0.0.0:21                  0.0.0.0:*                   LISTEN
 ``` 
    如果看到以上信息，证明ftp服务已经开启。
+
+
 6.如果需要开启root用户的ftp权限要修改以下两个文件
 ```
   #vi /etc/vsftpd.ftpusers  中注释掉root
