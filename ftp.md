@@ -34,4 +34,19 @@ yum install vsftpd
   #vi /etc/vsftpd.user_list 中也注释掉root
 ``` 
  然后重新启动ftp服务。
+7.下面是添加ftpuser用户，设置根目录为/home/u1,禁止此用户登录SSH的权限，并限制其访问其它目录。
+```
+1------
+vim /etc/vsftpd.conf
+chroot_list_enable=YES
+# (default follows)
+chroot_list_file=/etc/vsftpd.chroot_list
+
+2-----添加u1用户，设置根目录为/home/u1,禁止此用户登录SSH的权限，并限制其访问其它目录
+useradd -d /home/u1 -g ftp -s /sbin/nologin u1
+3-----密码设置
+passwd  u1
+4----重启
+service vsftpd restart
+```
  
