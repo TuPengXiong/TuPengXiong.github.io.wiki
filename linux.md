@@ -7,3 +7,5 @@
 * [swap分区](swap)
 * [ssh隧道](sshd)
 * [脚本](shell)
+
+* [ftp服务器搭建](ftp)
