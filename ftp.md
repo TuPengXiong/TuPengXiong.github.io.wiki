@@ -61,14 +61,14 @@ service vsftpd restart
 ```
 pam_service_name=vsftpd     //这里重要，ubuntu是pam_service_name=ftp
 ```
-* /etc/vsftpd.conf配置文件
+* windows访问报错error 
 ```
-error 
 200 Switching to ASCII mode.
 227 Entering Passive Mode (0,0,0,0,227,175).
 
 在windows下操作：
-打开 “网络和共享中心”，找到“Internet选项” -->【高级】这页，
-取消掉“使用被动FTP(用于防火墙和DSL调制解调器的兼容)”
+        1.打开 “网络和共享中心”，
+        2.找到“Internet选项”
+        3.【高级】这页，取消掉“使用被动FTP(用于防火墙和DSL调制解调器的兼容)”
 ```
  
