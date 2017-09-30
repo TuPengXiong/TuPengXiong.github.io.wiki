@@ -30,27 +30,29 @@ yum install vsftpd
    如果看到以上信息，证明ftp服务已经开启。
 
 
-6.如果需要开启root用户的ftp权限要修改以下两个文件
+6.下面是添加ftpuser用户，设置根目录为/home/u1,禁止此用户登录SSH的权限，并限制其访问其它目录。
+* 修改 /etc/vsftpd.conf配置文件
 ```
-  #vi /etc/vsftpd.ftpusers  中注释掉root
-  #vi /etc/vsftpd.user_list 中也注释掉root
-``` 
- 然后重新启动ftp服务。
-
-
-7.下面是添加ftpuser用户，设置根目录为/home/u1,禁止此用户登录SSH的权限，并限制其访问其它目录。
-```
-1------
 vim /etc/vsftpd.conf
 chroot_list_enable=YES
 # (default follows)
 chroot_list_file=/etc/vsftpd.chroot_list
-
-2-----添加u1用户，设置根目录为/home/u1,禁止此用户登录SSH的权限，并限制其访问其它目录
+```
+* 添加u1用户，设置根目录为/home/u1,禁止此用户登录SSH的权限，并限制其访问其它目录
+```
 useradd -d /home/u1 -g ftp -s /sbin/nologin u1
-3-----密码设置
+```
+* 密码设置
+```
 passwd  u1
-4----重启
+```
+* 添加用户
+```
+vim vsftpd.chroot_list
+u1
+```
+* 重启
+```
 service vsftpd restart
 ```
  
