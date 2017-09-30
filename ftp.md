@@ -36,6 +36,8 @@ yum install vsftpd
   #vi /etc/vsftpd.user_list 中也注释掉root
 ``` 
  然后重新启动ftp服务。
+
+
 7.下面是添加ftpuser用户，设置根目录为/home/u1,禁止此用户登录SSH的权限，并限制其访问其它目录。
 ```
 1------
