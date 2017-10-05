@@ -32,7 +32,8 @@
 * minProcessors         服务器创建时的最小处理线程数
 * maxProcessors        服务器同时最大处理线程数
 * URIEncoding    URL统一编码
-## Tomcat内存优化 Tomcat内存优化主要是对tomcat启动参数优化，可以修改catalina.sh中设置JAVA_OPTS参数
+## Tomcat内存优化 
+1. Tomcat内存优化主要是对tomcat启动参数优化，可以修改catalina.sh中设置JAVA_OPTS参数
 ```
 97行 JAVA_OPTS='-server -Xms1024m -Xmx1024m'
 ```
