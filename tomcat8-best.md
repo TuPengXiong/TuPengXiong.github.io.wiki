@@ -35,7 +35,7 @@
 ## Tomcat内存优化 
 1. Tomcat内存优化主要是对tomcat启动参数优化，可以修改catalina.sh中设置JAVA_OPTS参数
 ```
-97行 JAVA_OPTS='-server -Xms1024m -Xmx1024m'
+54行 JAVA_OPTS='-server -Xms1024m -Xmx1024m'
 ```
 * -server  启用jdk 的 server 版；  
 * -Xms    java虚拟机初始化时的最小内存；  
