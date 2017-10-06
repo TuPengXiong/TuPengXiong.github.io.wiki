@@ -40,3 +40,9 @@ mkswap /var/swap
 加载该文件
 swapon /var/swap
 ```
+
+* 修改/etc/fstab使其启动时自动mount：
+1. 在/etc/fstab中增加如下语句：
+```
+/var/swap  swap  swap    defaults 0 0
+```
