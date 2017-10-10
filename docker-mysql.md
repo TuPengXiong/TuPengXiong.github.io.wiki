@@ -148,18 +148,31 @@ flush privileges;
 
 # my.conf
 [client]
+
 port = 3306
+
 socket = /tmp/mysql.sock
+
 [mysqld]
+
 port = 3306
+
 socket = /tmp/mysql.sock
+
 basedir = /usr/local/mysql
+
 datadir = /data/mysql
+
 pid-file = /data/mysql/mysql.pid
+
 user = mysql
+
 bind-address = 0.0.0.0
+
 server-id = 1 -表示是本机的序号为1,一般来讲就是master的意思
+
 skip-name-resolve
+
 *  禁止MySQL对外部连接进行DNS解析，使用这一选项可以消除MySQL进行DNS解析的时间。但需要注意，如果开启该选项，
 *  则所有远程主机连接授权都要使用IP地址方式，否则MySQL将无法正常处理连接请求
 * skip-networking
