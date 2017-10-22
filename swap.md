@@ -47,8 +47,19 @@ swapon /var/swap
 /var/swap  swap  swap    defaults 0 0
 ```
 * 设置内存剩余多少的时候使用 swap分区内存
+
+1. 临时修改
+```
+sysctl vm.swappiness=10
+```
+2. 永久修改
 ```
 vim /etc/sysctl.conf
+
 修改设置内存剩余10% 使用swapp分区 
 vm.swappiness = 10
+```
+3. 查看
+```
+cat /proc/sys/vm/swappiness
 ```
