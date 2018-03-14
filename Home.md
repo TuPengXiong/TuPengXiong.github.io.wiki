@@ -36,7 +36,9 @@
 
 * Quartz 
    * Quartz API [JAVA](Quartz-JAVA)
-
+* elastic-job
+   *  elastic-job-lite [elastic-job-lite ](elastic-job-lite )
+   *  elastic-job-cloud [elastic-job-cloud](elastic-job-cloud)
 * nodejs
  * nodejs [安装](nodejs-install)
 
