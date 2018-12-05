@@ -11,4 +11,4 @@
 * [ftp服务器搭建](ftp)
 
 * [字体添加](字体添加)
-*[redis](redis-config)
+* [redis](redis-config)
