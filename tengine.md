@@ -1,7 +1,7 @@
 CentOS-6.5安装配置Tengine
 一、安装pcre:
-复制代码
-复制代码
+
+```
 cd /usr/local/src
 wget http://downloads.sourceforge.net/project/pcre/pcre/8.34/pcre-8.34.tar.gz
 
@@ -10,20 +10,20 @@ cd pcre-8.34
 ./configure --prefix=/usr/local/pcre
 make
 make install
-复制代码
-复制代码
+```
+
 二、下载proxy_cache插件
-复制代码
+```
 cd /usr/local/src
 
 wget http://labs.frickle.com/files/ngx_cache_purge-2.1.tar.gz
 
 tar zxvf ngx_cache_purge-2.1.tar.gz
- 
-复制代码
+```
+
+
 三、安装tengine
-复制代码
-复制代码
+```
 yum install openssl openssl-devel -y
 
 
@@ -34,34 +34,36 @@ cd tengine-2.0.0
 ./configure --add-module=/usr/local/src/ngx_cache_purge-2.1 --prefix=/usr/local/nginx --with-http_stub_status_module --with-pcre=/usr/local/src/pcre-8.34 
 make 
 make install
-复制代码
-复制代码
+
 /usr/local/nginx/sbin/nginx   #启动nginx
-chown nobody.nobody -R /usr/local/nginx/html
+chown www.www -R /usr/local/nginx/html
 chmod 700 -R /usr/local/nginx/html
+```
 如果编译的问题的话，看看是不是下面的原因：
 
-复制代码
+```
 ./configure: error: the HTTP SSL module requires OpenSSL library
    原因：安装http_ssl_module模块需要openssl library
    解决：yum install openssl-devel
 ./configure: error: the HTTP rewrite module requires the PCRE library.
    原因：安装http_rewrite_module模块需要先安装PCRE开发包
    解决：yum install pcre-devel
-复制代码
+```
  
 
  注意：
-
+```
 --with-pcre=/usr/local/src/pcre-8.21指向的是源码包解压的路径，而不是安装的路径，否则会报错。
 
  --add-module=/usr/local/src/ngx_cache_purge-2.1 是指加载缓存的插件模块
+```
 
 四、设置Tengine开机启动
+```
 　　vi /etc/rc.d/init.d/nginx  #编辑启动文件添加下面内容
-
+```
 按 Ctrl+C 复制代码
-
+```
 #!/bin/bash
 # Tengine Startup script# processname: nginx
 # chkconfig: - 85 15
@@ -133,29 +135,33 @@ echo $"Usage: $prog {start|stop|restart|reload|status|help}"
 exit 1
 esac
 exit $RETVAL
+```
 按 Ctrl+C 复制代码
  保存退出
-
+```
 chmod 775 /etc/rc.d/init.d/nginx   #赋予文件执行权限
 chkconfig  --level 012345 nginx on   #设置开机启动
 /etc/rc.d/init.d/nginx restart  
+```
+
 四、配置Tengine
 将nginx初始配置文件备份，我们要重新创建配置文件.
 
-复制代码
+```
 mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.bak
-
+```
 创建nginx用户www
-
+```
 groupadd www
 useradd -g www www
-复制代码
+```
+
 编辑主配置文件：
-
+```
 vi /usr/local/nginx/conf/nginx.conf
+```
 内容如下：
-
-按 Ctrl+C 复制代码
+```
 
 user  www www; 
 worker_processes  4;   # 工作进程数,为CPU的核心数或者两倍 
@@ -206,15 +212,15 @@ http {
     include  vhost/*.conf;              #nginx虚拟主机包含文件目录 
     include  mysvrhost.conf;              #后端WEB服务器列表文件
 }
-按 Ctrl+C 复制代码
+```
  编辑代理配置文件：
-
+```
 cd /usr/local/nginx/conf/
 mkdir vhost
 vi /usr/local/nginx/conf/proxy.conf
+```
 内容如下：
-
-按 Ctrl+C 复制代码
+```
 
 #注：proxy_temp_path和proxy_cache_path指定的路径必须在同一分区
 proxy_temp_path   /tmp/proxy_temp; 
@@ -232,24 +238,27 @@ proxy_busy_buffers_size 512k;      #高负荷下缓冲大小，原为128k
 proxy_temp_file_write_size 1024m;  #proxy缓存临时文件的大小原为128k 
 #proxy_ignore_client_abort  on;    #不允许代理端主动关闭连接 
 proxy_next_upstream error timeout invalid_header http_500 http_503 http_404 http_502 http_504;
-按 Ctrl+C 复制代码
+```
+
 编辑主机配置文件：
-
+```
 vi /usr/local/nginx/conf/mysvrhost.conf
+```
 内容如下：
-
+```
 upstream cn100 {
   ip_hash;  #会话保持 
   server 127.0.0.1:8080  max_fails=1 fail_timeout=60s;  
   server 127.0.0.1:9080 max_fails=1 fail_timeout=60s;
 }
+```
 编辑压缩配置文件：
-
+```
 vi  /usr/local/nginx/conf/gzip.conf
-内容如下：
+```
 
-按 Ctrl+C 复制代码
 
+```
 #网页GZIP压缩设置 
 #2012.4.2 
 #可通过http://tool.chinaz.com/Gzips/检测压缩情况 
@@ -272,14 +281,14 @@ gzip_http_version 1.1;      #识别http的协议版本(1.0/1.1)
 gzip_proxied      any;      #设置使用代理时是否进行压缩，默认是off的 
 gzip_vary         on;       #和http头有关系,加个vary头,代理判断是否需要压缩 
 gzip_disable "MSIE [1-6]."; #禁用IE6的gzip压缩
-按 Ctrl+C 复制代码
+```
 编辑配置文件：
-
+```
 vi /usr/local/nginx/conf/vhost/cn100.conf
+```
 内容如下：
 
-按 Ctrl+C 复制代码
-
+```
 server {
 listen 80;
 server_name localhost;
@@ -337,14 +346,13 @@ root html;
 }
 limit_conn perip 50; #同一ip并发数为50,超过会返回503
 }
-按 Ctrl+C 复制代码
+```
 为Tengine配置一下系统的TCP设置，优化一下：
 
 vi /etc/sysctl.conf
 内容如下：
 
-复制代码
-复制代码
+```
 net.ipv4.ip_forward = 0  
 net.ipv4.conf.default.rp_filter = 1  
 net.ipv4.conf.default.accept_source_route = 0  
@@ -377,10 +385,9 @@ net.ipv4.tcp_mem = 94500000 915000000 927000000
 net.ipv4.tcp_fin_timeout = 1  
 net.ipv4.tcp_keepalive_time = 30  
 net.ipv4.ip_local_port_range = 1024 65000 
-
+```
 #允许系统打开的端口范围  
-复制代码
-复制代码
+
 使配置立即生效
 
 /sbin/sysctl -p
