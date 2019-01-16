@@ -26,8 +26,8 @@ VPN_IP=`curl ipv4.icanhazip.com`
 VPN_USER="linuxeye"
 VPN_PASS="linuxeye"
 
-VPN_LOCAL="192.168.0.150"
-VPN_REMOTE="192.168.0.151-200"
+VPN_LOCAL="172.16.0.226"
+VPN_REMOTE="192.168.100.151-200"
 
 
 while :; do echo
@@ -84,6 +84,7 @@ sysctl -p /etc/sysctl.conf
 
 if [ -z "`grep '^ms-dns' /etc/ppp/options.pptpd`" ];then
      cat >> /etc/ppp/options.pptpd << EOF
+ms-dns 172.16.0.1 # inter DNS Primary
 ms-dns 223.5.5.5 # Aliyun DNS Primary
 ms-dns 114.114.114.114 # 114 DNS Primary
 ms-dns 8.8.8.8 # Google DNS Primary
@@ -117,6 +118,12 @@ echo -e "Password: \033[32m${VPN_PASS}\033[0m"
 ```
 
 [来源](http://mirrors.linuxeye.com/scripts/vpn_centos.sh)
+
 ```
+服务器 vpn server nat
+
+iptables -t nat -A POSTROUTING -o eth0 -s 172.16.100.0/24 -j MASQUERADE
+
+本地网络vpn client
 route -p add 172.16.100.0 mask 255.255.255.0 172.16.0.226
 ```
