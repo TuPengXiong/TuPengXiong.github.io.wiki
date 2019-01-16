@@ -13,3 +13,4 @@
 * [字体添加](字体添加)
 * [redis](redis-config)
 * [tengine](tengine)
+* [mysql](mysql)
