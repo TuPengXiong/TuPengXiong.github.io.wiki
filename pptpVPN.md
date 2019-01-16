@@ -117,3 +117,6 @@ echo -e "Password: \033[32m${VPN_PASS}\033[0m"
 ```
 
 [来源](http://mirrors.linuxeye.com/scripts/vpn_centos.sh)
+```
+route -p add 172.16.100.0 mask 255.255.255.0 172.16.0.226
+```
