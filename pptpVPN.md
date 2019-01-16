@@ -1,3 +1,4 @@
+```
 #!/bin/bash
 #
 # Author:  yeho <lj2007331 AT gmail.com>
@@ -112,3 +113,5 @@ echo -e "You can now connect to your VPN via your external IP \033[32m${VPN_IP}\
 
 echo -e "Username: \033[32m${VPN_USER}\033[0m"
 echo -e "Password: \033[32m${VPN_PASS}\033[0m"
+
+```
