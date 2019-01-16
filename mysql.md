@@ -13,3 +13,13 @@
    16  service mysqld start
    17  /usr/bin/mysqladmin -u root password '@2019_888'
 ```
+
+```
+CREATE USER 'slave'@'172.16.0.211' IDENTIFIED BY 'slave';
+
+GRANT REPLICATION SLAVE ON *.* TO 'slave'@'172.16.0.211';
+
+FLUSH PRIVILEGES;
+
+SHOW MASTER STATUS;
+```
