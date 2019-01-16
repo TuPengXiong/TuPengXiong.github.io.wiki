@@ -1,0 +1,15 @@
+```    
+    5  yum update
+    6  yum list installed | grep mysql
+    7  yum -y remove mysql-libs.x86_64 5.1.73-8.el6_8 
+    8  yum list installed | grep mysql
+    9  cd /usr/local/
+   10  wget http://repo.mysql.com/mysql-community-release-el6-5.noarch.rpm
+   11  ls
+   12  rpm -ivh mysql-community-release-el6-5.noarch.rpm
+   13  yum list installed | grep mysql
+   14  yum repolist all | grep mysql
+   15  yum install mysql-community-server
+   16  service mysqld start
+   17  /usr/bin/mysqladmin -u root password '@2019_888'
+```
