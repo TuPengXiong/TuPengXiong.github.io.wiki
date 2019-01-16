@@ -120,6 +120,44 @@ echo -e "Password: \033[32m${VPN_PASS}\033[0m"
 [来源](http://mirrors.linuxeye.com/scripts/vpn_centos.sh)
 
 ```
+
+152   rpm -q ppp
+  153   yum install -y perl ppp
+  154  rpm -Uvh http://poptop.sourceforge.net/yum/stable/rhel6/pptp-release-current.noarch.rpm
+  155  yum install pptpd
+  156  cd /etc/ppp/
+  157  ll
+  158  cat pap-secrets 
+  159  cat chap-secrets 
+  160  cp /etc/ppp/options.pptpd /etc/ppp/options.pptpd.bak
+  161  ls
+  162  ll
+  163  ls
+  164  cd options 
+  165  cat options 
+  166  cp /etc/ppp/options.pptpd /etc/ppp/options.pptpd.bak
+  167  ssh root@172.16.0.213
+  168  rpm -q ppp 
+  169  rpm -Uvh http://poptop.sourceforge.net/yum/stable/rhel6/pptp-release-current.noarch.rpm
+  170  yum install pptpd
+  171  ls
+  172  pwd
+  173   scp -r root@172.16.0.213:/etc/ppp/ ./
+  174  ll
+  175  cd ppp/
+  176  mv -f * ../
+  177  ll
+  178  cd ../
+  179  ll
+  180  rm -rf ppp/
+  181  ls
+  182  cd ../
+  183  ll
+  184  scp root@172.16.0.213:/etc/pptpd.conf ./ 
+  185  ll
+  186  cat pptpd.conf 
+  187  service pptpd start
+
 服务器 vpn server nat
 
 iptables -t nat -A POSTROUTING -o eth0 -s 172.16.100.0/24 -j MASQUERADE
