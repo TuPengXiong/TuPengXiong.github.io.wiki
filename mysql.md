@@ -1,3 +1,4 @@
+## 安装mysql
 ```    
     5  yum update
     6  yum list installed | grep mysql
@@ -13,7 +14,7 @@
    16  service mysqld start
    17  /usr/bin/mysqladmin -u root password '@2019_888'
 ```
-
+## 主库
 ```
 CREATE USER 'slave'@'172.16.0.211' IDENTIFIED BY 'slave';
 
@@ -22,4 +23,14 @@ GRANT REPLICATION SLAVE ON *.* TO 'slave'@'172.16.0.211';
 FLUSH PRIVILEGES;
 
 SHOW MASTER STATUS;
+```
+## 从库
+```
+show slave status;
+
+stop slave;
+
+change master to master_host='172.16.0.216',master_user='slave',master_password='slave',master_log_file='mysql-bin.000001', master_log_pos=1902;
+
+start slave;
 ```
