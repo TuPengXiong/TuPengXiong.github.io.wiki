@@ -34,3 +34,9 @@ change master to master_host='172.16.0.216',master_user='slave',master_password=
 
 start slave;
 ```
+
+## 权限
+```
+grant select,delete,update on *.* to java@"172.16.0.%" identified by "@2019YmKJ";
+FLUSH PRIVILEGES;
+```
