@@ -115,3 +115,5 @@ echo -e "Username: \033[32m${VPN_USER}\033[0m"
 echo -e "Password: \033[32m${VPN_PASS}\033[0m"
 
 ```
+
+[来源](http://mirrors.linuxeye.com/scripts/vpn_centos.sh)
