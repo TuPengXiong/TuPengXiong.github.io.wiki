@@ -56,6 +56,7 @@
 * [花生壳](org)
 * [TOMCAT8调优](tomcat8-best)
 * [pptpVPN](pptpVPN)
+* [Ansible](ansible)
 
 # more
 
