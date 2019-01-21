@@ -15,3 +15,17 @@ sudo apt-get install jenkins
 sudo apt-get update
 sudo apt-get install jenkins
 ```
+
+
+## centos
+```
+1 wget -O /etc/yum.repos.d/jenkins.repo http://pkg.jenkins-ci.org/redhat/jenkins.repo
+2 rpm --import https://jenkins-ci.org/redhat/jenkins-ci.org.key
+3 yum install -y jenkins
+
+ vi /etc/sysconfig/jenkins
+
+JENKINS_PORT="8080
+```
+
+service jenkins start/stop/restart
