@@ -160,7 +160,7 @@ max_allowed_packet = 1G
 
 ## 定时任务创建
 ```
-lovesher:
+
 -- 任务是否开启
 show variables like '%event_sche%';
 
@@ -197,7 +197,5 @@ alter event config_event on completion preserve enable;
 -- //关闭定时任务
 alter event config_event on completion preserve disable;
 
-lovesher:
-[聊天记录]
 
 ```
