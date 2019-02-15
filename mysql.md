@@ -157,3 +157,47 @@ pid-file=/mnt/mysql/mysqld.pid
 max_allowed_packet = 1G
 
 ```
+
+## 定时任务创建
+```
+lovesher:
+-- 任务是否开启
+show variables like '%event_sche%';
+
+set global event_scheduler=1;
+
+use dc_center
+
+-- 存储过程
+DELIMITER $$
+
+CREATE  PROCEDURE `update_config`()
+BEGIN
+
+	  SET @sql_text =  "update dc_center.dw_config d set d.value=1 where d.key = 'rechargeVipStatus';";
+	  PREPARE stmt FROM @sql_text;
+	  EXECUTE stmt;
+	  DEALLOCATE PREPARE stmt;  
+
+
+END$$
+DELIMITER ;
+
+-- 创建任务
+create event config_event
+on schedule at '2019-01-31 06:58:00'
+on completion preserve disable
+do call update_config();
+
+SELECT event_name,event_definition,execute_at,interval_value,interval_field,status FROM information_schema.EVENTS;
+
+-- 开启定时任务
+alter event config_event on completion preserve enable;
+
+-- //关闭定时任务
+alter event config_event on completion preserve disable;
+
+lovesher:
+[聊天记录]
+
+```
